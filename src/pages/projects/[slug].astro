@@ -1,0 +1,135 @@
+---
+import Head from '../../components/Head.astro';
+import LayoutLight from '../../layouts/LayoutLight.astro';
+import ArrowUpRight from '../../components/ArrowUpRight.astro';
+import ProjectLogo from '../../components/ProjectLogo.astro';
+import ProjectsData from '../../../public/data/projects.json';
+
+interface Project {
+	name: string;
+	slug: string;
+	kind: string;
+	summary: string;
+	tags?: string[];
+	logo?: string;
+	body: string[];
+	url?: string;
+}
+
+export async function getStaticPaths() {
+	const projects = [
+		...ProjectsData.apps.map((project) => ({ ...project, group: 'Apps & tools' })),
+		...ProjectsData.smallProjects.map((project) => ({ ...project, group: 'Small projects' }))
+	];
+
+	return projects.map((project, index) => ({
+		params: { slug: project.slug },
+		props: {
+			project,
+			next: projects[(index + 1) % projects.length]
+		}
+	}));
+}
+
+const { project, next } = Astro.props;
+const isSourceLink = project.url?.includes('github.com');
+const linkLabel = isSourceLink ? 'View source' : 'Visit site';
+---
+
+<LayoutLight>
+	<Head slot="head" title={project.name} description={project.summary} />
+
+	<article>
+		<header class="relative overflow-hidden border-b border-line">
+			<div class="absolute inset-0 bg-grid mask-fade-radial opacity-50" aria-hidden="true"></div>
+			<div class="relative max-w-6xl px-6 pt-10 pb-12 mx-auto md:pt-14 md:pb-16">
+				<a href="/projects" class="group inline-flex items-center gap-2 text-[10px] uppercase font-departure tracking-label text-cream-faint hover:text-cream transition-colors">
+					<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" class="transition-transform duration-200 group-hover:-translate-x-0.5"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
+					<span>All projects</span>
+				</a>
+
+				<div class="flex flex-col gap-8 mt-10 md:flex-row md:items-end md:justify-between md:gap-12 md:mt-14">
+					<div class="flex items-center gap-5 md:gap-7">
+						<ProjectLogo name={project.name} logo={project.logo} size={80} />
+						<div>
+							<p class="text-[10px] uppercase font-departure tracking-label text-cream-faint">{project.kind}</p>
+							<h1 class="mt-2 text-4xl tracking-tight md:text-6xl">{project.name}</h1>
+						</div>
+					</div>
+					{project.url && (
+						<a href={project.url} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 pb-1 text-sm border-b w-fit font-departure text-cream border-cream/40 hover:border-cream transition-colors">
+							<span>{linkLabel}</span>
+							<ArrowUpRight size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+						</a>
+					)}
+				</div>
+
+				<p class="max-w-2xl mt-10 text-lg leading-relaxed md:mt-12 md:text-xl text-cream-dim text-pretty">
+					{project.summary}
+				</p>
+			</div>
+		</header>
+
+		<section class="grid grid-cols-1 max-w-6xl gap-10 px-6 py-12 mx-auto md:grid-cols-12 md:gap-8 md:py-16">
+			<dl class="space-y-6 md:col-span-3 md:self-start">
+				<div>
+					<dt class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Type</dt>
+					<dd class="mt-2 text-sm text-cream-dim">{project.kind}</dd>
+				</div>
+				<div>
+					<dt class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Collection</dt>
+					<dd class="mt-2 text-sm text-cream-dim">{project.group}</dd>
+				</div>
+				{project.tags && project.tags.length > 0 && (
+					<div>
+						<dt class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Built with</dt>
+						<dd class="mt-2 space-y-1 text-sm text-cream-dim">
+							{project.tags.map((tag) => (
+								<span class="block">{tag}</span>
+							))}
+						</dd>
+					</div>
+				)}
+				{project.url && (
+					<div>
+						<dt class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Link</dt>
+						<dd class="mt-2">
+							<a href={project.url} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 text-sm text-cream-dim hover:text-cream transition-colors">
+								<span>{linkLabel}</span>
+								<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+							</a>
+						</dd>
+					</div>
+				)}
+			</dl>
+
+			<div class="md:col-span-8 md:col-start-5">
+				{project.body.map((paragraph) => (
+					<p class="mb-5 text-base leading-relaxed md:text-lg text-cream-dim md:leading-relaxed text-pretty last:mb-0">{paragraph}</p>
+				))}
+
+				{project.url && (
+					<div class="mt-10">
+						<a href={project.url} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-2 pb-1 text-sm border-b font-departure text-cream border-cream/40 hover:border-cream transition-colors">
+							<span>{linkLabel}</span>
+							<ArrowUpRight size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+						</a>
+					</div>
+				)}
+			</div>
+		</section>
+
+		<nav class="max-w-6xl px-6 mx-auto border-t border-line" aria-label="Project navigation">
+			<a href={`/projects/${next.slug}`} class="group flex items-center justify-between gap-6 py-10 md:py-12">
+				<div class="flex items-center gap-4 md:gap-5">
+					<ProjectLogo name={next.name} logo={next.logo} size={40} />
+					<div>
+						<p class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Next project</p>
+						<p class="mt-1 text-xl tracking-tight transition-colors md:text-2xl text-cream-dim group-hover:text-cream">{next.name}</p>
+					</div>
+				</div>
+				<ArrowUpRight size={20} class="text-cream-faint transition-all duration-200 group-hover:text-cream group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+			</a>
+		</nav>
+	</article>
+</LayoutLight>

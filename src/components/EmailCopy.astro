@@ -1,0 +1,41 @@
+---
+import ArrowUpRight from './ArrowUpRight.astro';
+
+interface Props {
+	size?: 'sm' | 'lg';
+	copy?: boolean;
+	showEmail?: boolean;
+}
+
+const { size = 'sm', copy = true, showEmail = true } = Astro.props;
+const email = 'johan@jeksn.me';
+---
+
+<div class="inline-flex flex-wrap items-center gap-x-4 gap-y-2">
+	{showEmail && (
+		<a
+			href={`mailto:${email}`}
+			class:list={[
+				'group inline-flex items-center gap-2 text-cream hover:text-cream/80 transition-colors font-departure',
+				size === 'lg' ? 'text-lg md:text-xl' : 'text-sm'
+			]}
+		>
+			<span>{email}</span>
+			<ArrowUpRight size={size === 'lg' ? 18 : 14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+		</a>
+	)}
+	{copy && (
+		<button
+			aria-label="Copy email address"
+			x-data="{ copied: false }"
+			@click={`navigator.clipboard.writeText('${email}'); copied = true; setTimeout(() => copied = false, 2000)`}
+			class="text-[11px] font-departure uppercase tracking-label text-cream-faint hover:text-cream transition-colors"
+		>
+			<span x-show="!copied">[ copy email ]</span>
+			<span x-show="copied" x-cloak>copied</span>
+		</button>
+	)}
+</div>
+<style>
+	[x-cloak] { display: none !important; }
+</style>

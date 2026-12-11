@@ -2,89 +2,70 @@
 import Head from '../components/Head.astro';
 import LayoutLight from '../layouts/LayoutLight.astro';
 import SmallHero from '../components/SmallHero.astro';
+import ProjectRow from '../components/ProjectRow.astro';
 import ArrowUpRight from '../components/ArrowUpRight.astro';
 import ProjectsData from '../../public/data/projects.json';
-
-const title = 'Apps & Projects';
-const subtitle = "Apps I'm building and releasing, plus small experiments and other fun stuff.";
 
 const apps = ProjectsData.apps;
 const smallProjects = ProjectsData.smallProjects;
 ---
 
 <LayoutLight>
-	<Head slot="head" title={title} />
-	<SmallHero title={title} subtitle={subtitle} />
-	<section class="pt-12 pb-16 px-4">
-		<div class="mt-6 max-w-screen-lg mx-auto">
-			<div class="grid grid-cols-1 md:grid-cols-5 gap-8">
-				<!-- Left sidebar with static content -->
-				<div class="md:col-span-1">
-					<div class="sticky top-24 space-y-8">
-						<div>
-							<ul class="space-y-2">
-								<li>
-									<a href="#apps" class="text-sm text-[#939393] hover:text-orange-100 hover:underline transition-colors font-departure">
-										Apps
-									</a>
-								</li>
-								<li>
-									<a href="#small-projects" class="text-sm text-[#939393] hover:text-orange-100 hover:underline transition-colors font-departure">
-										Small projects
-									</a>
-								</li>
-							</ul>
-						</div>
-					</div>
-				</div>
+	<Head slot="head" title="Projects" description="Apps, tools and experiments by Johan Eriksson: macOS apps, browser extensions and small web projects." />
 
-				<!-- Right content area with apps and projects -->
-				<div class="md:col-span-4">
-					<div class="space-y-12">
-						<div id="apps" class="scroll-mt-24">
-							<ul class="space-y-8">
-								{apps.map((app) => (
-									<li class="grid grid-cols-1 text-sm gap-2">
-										<div class="space-y-1">
-											{app.url ? (
-												<a href={app.url} target="_blank" class="text-orange-100 font-departure hover:underline flex gap-1"><span>{app.name}</span><ArrowUpRight /></a>
-											) : (
-												<span class="text-orange-100 font-departure">{app.name}</span>
-											)}
-											<p class="text-[#939393]">{app.description}</p>
-										</div>
-									</li>
-								))}
-							</ul>
-						</div>
-						{smallProjects.length > 0 && (
-						<div id="small-projects" class="scroll-mt-24">
-							<h3 class="text-orange-100 font-departure mb-4">Small projects</h3>
-							<ul class="space-y-8">
-								{smallProjects.map((project) => (
-									<li class="grid grid-cols-1 text-sm gap-2">
-										<div class="space-y-1">
-											{project.url ? (
-												<a href={project.url} target="_blank" class="text-orange-100 font-departure hover:underline flex gap-1"><span>{project.name}</span><ArrowUpRight /></a>
-											) : (
-												<span class="text-orange-100 font-departure">{project.name}</span>
-											)}
-											<p class="text-[#939393]">{project.description}</p>
-										</div>
-									</li>
-								))}
-							</ul>
-						</div>
-						)}
-					</div>
+	<SmallHero
+		eyebrow="Work"
+		title="Projects"
+		subtitle="Things I build and release: macOS apps, browser extensions, developer tools and small experiments. Some are finished, some are ongoing, all of them scratched an itch."
+	/>
+
+	<section class="max-w-6xl px-6 mx-auto">
+		<div class="pt-16 md:pt-20">
+			<div class="flex items-baseline justify-between gap-6 pb-5">
+				<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Apps &amp; tools</h2>
+				<span class="text-[10px] font-departure tracking-label text-cream-faint">{String(apps.length).padStart(2, '0')}</span>
+			</div>
+			<div class="border-b border-line">
+				{apps.map((project) => (
+					<ProjectRow project={project} />
+				))}
+			</div>
+		</div>
+	</section>
+
+	{smallProjects.length > 0 && (
+		<section class="max-w-6xl px-6 mx-auto">
+			<div class="pt-16 md:pt-24">
+				<div class="flex items-baseline justify-between gap-6 pb-5">
+					<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Small projects</h2>
+					<span class="text-[10px] font-departure tracking-label text-cream-faint">{String(smallProjects.length).padStart(2, '0')}</span>
+				</div>
+				<div class="border-b border-line">
+					{smallProjects.map((project) => (
+						<ProjectRow project={project} />
+					))}
+				</div>
+			</div>
+		</section>
+	)}
+
+	<section class="max-w-6xl px-6 mx-auto">
+		<div class="py-16 mt-16 border-t md:py-20 border-line">
+			<div class="flex flex-col justify-between gap-6 md:flex-row md:items-center">
+				<p class="max-w-xl text-base leading-relaxed text-cream-muted">
+					Most of these are open source. If you want to know more about any of them, or have something else in mind, my inbox is open.
+				</p>
+				<div class="flex flex-wrap items-center gap-6">
+					<a href="/cv" class="group inline-flex items-center gap-1.5 text-sm font-departure text-cream-dim hover:text-cream transition-colors">
+						<span>View CV</span>
+						<ArrowUpRight size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+					</a>
+					<a href="/contact" class="group inline-flex items-center gap-1.5 text-sm font-departure text-cream-dim hover:text-cream transition-colors">
+						<span>Get in touch</span>
+						<ArrowUpRight size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+					</a>
 				</div>
 			</div>
 		</div>
 	</section>
 </LayoutLight>
-
-<style>
-	html {
-		scroll-behavior: smooth;
-	}
-</style>
