@@ -34,8 +34,9 @@ src/
   content/blog/     markdown posts
   styles/           global.css, markdown.css
 public/
-  data/             projects.json, now.json, reading-list.json, gear.json, ...
+  data/             now.json, reading-list.json, gear.json, ...
   logos/            project logos
+  videos/hero.mp4   landing hero background clip
   og.png            social preview image
 docs/               this folder
 ```
@@ -99,6 +100,9 @@ See [projects.md](projects.md) for the current catalogue and the Laroo status.
 - Alpinist and Hat Stack were removed from the catalogue as unmaintained.
   `https://week.jeksn.me` is still used by the Weeek entry.
 - `public/og.png` is still from the old design and may show the old domain.
+- The hero video comes from the paused `jeksn-co` site
+  (`uploads/*.mp4`), compressed to 1280px and looped forward/reverse for a
+  seamless cycle. It is hidden on mobile and for reduced motion.
 
 ## Roadmap
 
