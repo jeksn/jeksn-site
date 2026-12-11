@@ -1,5 +1,5 @@
 ---
-import ArrowUpRight from './ArrowUpRight.astro';
+import EmailCopy from './EmailCopy.astro';
 
 const path = Astro.url.pathname;
 
@@ -40,10 +40,7 @@ const isActive = (url: string) => path === url || (url !== '/' && path.startsWit
 					]}
 				>{link.name}</a>
 			))}
-			<a href="mailto:johan@jeksn.me" class="group flex items-center gap-1 text-[13px] font-departure text-cream/90 hover:text-cream transition-colors">
-				<span>johan@jeksn.me</span>
-				<ArrowUpRight size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-			</a>
+			<EmailCopy size="nav" />
 		</nav>
 
 		<button
@@ -91,10 +88,7 @@ const isActive = (url: string) => path === url || (url !== '/' && path.startsWit
 			</div>
 		</div>
 		<div class="px-6 pb-8">
-			<a href="mailto:johan@jeksn.me" class="group inline-flex items-center gap-1.5 text-sm font-departure text-cream border-b border-cream/30 pb-1">
-				<span>johan@jeksn.me</span>
-				<ArrowUpRight size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-			</a>
+			<EmailCopy size="sm" />
 		</div>
 	</div>
 </header>

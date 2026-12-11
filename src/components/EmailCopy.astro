@@ -1,41 +1,48 @@
 ---
-import ArrowUpRight from './ArrowUpRight.astro';
-
 interface Props {
-	size?: 'sm' | 'lg';
-	copy?: boolean;
+	size?: 'nav' | 'sm' | 'lg' | 'xl';
 	showEmail?: boolean;
+	variant?: 'default' | 'muted';
+	class?: string;
 }
 
-const { size = 'sm', copy = true, showEmail = true } = Astro.props;
-const email = 'johan@jeksn.me';
+const { size = 'sm', showEmail = true, variant = 'default', class: className } = Astro.props;
+const email = 'johan@jek.sn';
+
+const sizeClass = {
+	nav: 'text-[13px]',
+	sm: 'text-sm',
+	lg: 'text-lg md:text-xl',
+	xl: 'text-2xl md:text-4xl'
+}[size];
+
+const iconSize = size === 'xl' ? 20 : size === 'lg' ? 16 : 14;
+
+const toneClass = variant === 'muted'
+	? 'text-cream-dim hover:text-cream'
+	: 'text-cream hover:text-cream/80';
 ---
 
-<div class="inline-flex flex-wrap items-center gap-x-4 gap-y-2">
-	{showEmail && (
-		<a
-			href={`mailto:${email}`}
-			class:list={[
-				'group inline-flex items-center gap-2 text-cream hover:text-cream/80 transition-colors font-departure',
-				size === 'lg' ? 'text-lg md:text-xl' : 'text-sm'
-			]}
-		>
-			<span>{email}</span>
-			<ArrowUpRight size={size === 'lg' ? 18 : 14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-		</a>
-	)}
-	{copy && (
-		<button
-			aria-label="Copy email address"
-			x-data="{ copied: false }"
-			@click={`navigator.clipboard.writeText('${email}'); copied = true; setTimeout(() => copied = false, 2000)`}
-			class="text-[11px] font-departure uppercase tracking-label text-cream-faint hover:text-cream transition-colors"
-		>
-			<span x-show="!copied">[ copy email ]</span>
-			<span x-show="copied" x-cloak>copied</span>
-		</button>
-	)}
-</div>
+<button
+	type="button"
+	aria-label={`Copy email address, ${email}`}
+	aria-live="polite"
+	x-data="{ copied: false }"
+	@click={`navigator.clipboard.writeText('${email}').then(() => { copied = true; setTimeout(() => copied = false, 2000) })`}
+	class:list={['group inline-flex items-center gap-2.5 font-departure cursor-pointer whitespace-nowrap transition-colors', sizeClass, toneClass, className]}
+>
+	<span x-show="!copied">{showEmail ? email : 'Copy email'}</span>
+	<span x-show="copied" x-cloak>Copied to clipboard</span>
+
+	<svg x-show="!copied" xmlns="http://www.w3.org/2000/svg" width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+		<rect x="9" y="9" width="11" height="11" rx="1" />
+		<path d="M5 15H4a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h10a1 1 0 0 1 1 1v1" />
+	</svg>
+	<svg x-show="copied" x-cloak xmlns="http://www.w3.org/2000/svg" width={iconSize} height={iconSize} viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter">
+		<path d="M20 6 9 17l-5-5" />
+	</svg>
+</button>
+
 <style>
 	[x-cloak] { display: none !important; }
 </style>
