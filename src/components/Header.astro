@@ -1,5 +1,4 @@
 ---
-import EmailCopy from './EmailCopy.astro';
 
 const path = Astro.url.pathname;
 
@@ -40,7 +39,6 @@ const isActive = (url: string) => path === url || (url !== '/' && path.startsWit
 					]}
 				>{link.name}</a>
 			))}
-			<EmailCopy size="nav" />
 		</nav>
 
 		<button
@@ -86,9 +84,6 @@ const isActive = (url: string) => path === url || (url !== '/' && path.startsWit
 					))}
 				</ul>
 			</div>
-		</div>
-		<div class="px-6 pb-8">
-			<EmailCopy size="sm" />
 		</div>
 	</div>
 </header>
