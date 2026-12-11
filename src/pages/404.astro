@@ -1,69 +1,41 @@
 ---
 import Head from '../components/Head.astro';
 import LayoutLight from '../layouts/LayoutLight.astro';
-import SmallHero from '../components/SmallHero.astro';
 import ArrowUpRight from '../components/ArrowUpRight.astro';
 
-const title = '404';
-const subtitle = "This page doesn't exist or has been moved.";
+const links = [
+	{ name: 'Home', url: '/', desc: 'Back to the start.' },
+	{ name: 'Projects', url: '/projects', desc: 'Apps, side projects and experiments.' },
+	{ name: 'CV', url: '/cv', desc: 'Work experience and contact details.' },
+	{ name: 'Blog', url: '/blog', desc: 'Notes and posts.' }
+];
 ---
 
 <LayoutLight>
-	<Head slot="head" title={title} />
-	<SmallHero title={title} subtitle={subtitle} />
-	<section class="pt-12 pb-16 px-4">
-		<div class="mt-6 max-w-screen-lg mx-auto">
-			<div class="grid grid-cols-1 md:grid-cols-5 gap-8">
-				<!-- Left sidebar with static content -->
-				<div class="md:col-span-1">
-					<div class="sticky top-24 space-y-8">
-						<div>
-							<h3 class="text-lg font-medium text-orange-100 mb-4 font-departure">Lost?</h3>
-							<p class="text-sm text-[#939393]">The page you're looking for isn't here. Try one of the links on the right.</p>
-						</div>
-					</div>
-				</div>
+	<Head slot="head" title="404" />
 
-				<!-- Right content area with links -->
-				<div class="md:col-span-4">
-					<div class="space-y-8">
-						<div>
-							<ul class="space-y-4">
-								<li class="grid grid-cols-1 text-sm gap-2">
-									<div class="space-y-1">
-										<a href="/" class="text-orange-100 font-departure hover:underline flex gap-1"><span>Back home</span><ArrowUpRight /></a>
-										<p class="text-[#939393]">Head back to the start.</p>
-									</div>
-								</li>
-								<li class="grid grid-cols-1 text-sm gap-2">
-									<div class="space-y-1">
-										<a href="/blog" class="text-orange-100 font-departure hover:underline flex gap-1"><span>Blog</span><ArrowUpRight /></a>
-										<p class="text-[#939393]">Notes and posts.</p>
-									</div>
-								</li>
-								<li class="grid grid-cols-1 text-sm gap-2">
-									<div class="space-y-1">
-										<a href="/projects" class="text-orange-100 font-departure hover:underline flex gap-1"><span>Apps &amp; Projects</span><ArrowUpRight /></a>
-								<p class="text-[#939393]">Apps, side projects and experiments.</p>
+	<section class="relative overflow-hidden">
+		<div class="absolute inset-0 bg-grid mask-fade-radial opacity-70" aria-hidden="true"></div>
+		<div class="relative max-w-6xl px-6 py-24 mx-auto md:py-32">
+			<p class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Error 404</p>
+			<h1 class="mt-6 text-4xl tracking-tight md:text-6xl">This page doesn't exist.</h1>
+			<p class="max-w-xl mt-5 text-base leading-relaxed text-cream-muted">
+				It may have been moved, renamed, or never existed in the first place. Here are a few places that do exist.
+			</p>
+
+			<ul class="mt-14 divide-y divide-line border-y border-line">
+				{links.map((link) => (
+					<li>
+						<a href={link.url} class="group flex items-center justify-between gap-6 py-5">
+							<div>
+								<h2 class="text-lg tracking-tight text-cream-dim group-hover:text-cream transition-colors">{link.name}</h2>
+								<p class="mt-1 text-sm text-cream-muted">{link.desc}</p>
 							</div>
-						</li>
-						<li class="grid grid-cols-1 text-sm gap-2">
-							<div class="space-y-1">
-								<a href="/reading-list" class="text-orange-100 font-departure hover:underline flex gap-1"><span>Reading List</span><ArrowUpRight /></a>
-										<p class="text-[#939393]">Things worth reading.</p>
-									</div>
-								</li>
-							</ul>
-						</div>
-					</div>
-				</div>
-			</div>
+							<ArrowUpRight size={16} class="text-cream-faint group-hover:text-cream transition-all duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+						</a>
+					</li>
+				))}
+			</ul>
 		</div>
 	</section>
 </LayoutLight>
-
-<style>
-	html {
-		scroll-behavior: smooth;
-	}
-</style>

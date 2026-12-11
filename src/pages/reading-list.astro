@@ -2,163 +2,91 @@
 import Head from '../components/Head.astro';
 import LayoutLight from '../layouts/LayoutLight.astro';
 import SmallHero from '../components/SmallHero.astro';
-
-// Import the reading list data
+import ArrowUpRight from '../components/ArrowUpRight.astro';
 import ReadingListData from '../../public/data/reading-list.json';
 
-// Define book type
 interface Book {
-  title: string;
-  author: string;
-  favorite?: boolean;
-  format?: string;
+	title: string;
+	author: string;
+	favorite?: boolean;
+	format?: string;
 }
 
-const title = 'Reading List';
 const description = ReadingListData.metadata.description;
 
-// Get all years in descending order
 const years = Object.keys(ReadingListData.years).sort((a, b) => Number(b) - Number(a));
-
+const total = years.reduce((sum, year) => sum + (ReadingListData.years[year as keyof typeof ReadingListData.years] || []).length, 0);
 ---
 
 <LayoutLight>
-  <Head slot="head" title={title} />
-  <SmallHero title={title} subtitle={description} />
-  <section class="pt-12 pb-16 px-4">
-    <div class="mt-6 max-w-screen-lg mx-auto">
-      <div class="grid grid-cols-1 md:grid-cols-5 gap-8">
-        <!-- Left sidebar with years - Desktop view and Mobile dropdown -->
-        <div class="md:col-span-1">
-          <!-- Desktop view - visible on md screens and above -->
-          <div class="hidden md:block sticky top-24 space-y-8">
-            <div>
-              <ul class="space-y-2">
-                <li>
-                  <a href="#currently-reading" class="text-sm text-[#939393] hover:text-orange-100 font-departure transition-colors">
-                    Currently Reading
-                  </a>
-                </li>
-                {years.map((year) => (
-                  <li>
-                    <a href={`#${year}`} class="text-sm text-[#939393] hover:text-orange-100 font-departure transition-colors">
-                      {year}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-          
-          <!-- Mobile dropdown - visible on smaller screens -->
-          <div x-data="{ open: false }" class="md:hidden mb-8">
-            <button
-              aria-label="Toggle year menu"
-              @click="open = !open" 
-              class="w-full flex items-center justify-between font-departure p-4 bg-zinc-800 text-orange-100 rounded-md"
-            >
-              <span class="text-sm">Choose year</span>
-              <svg 
-                xmlns="http://www.w3.org/2000/svg" 
-                fill="none" 
-                viewBox="0 0 24 24" 
-                stroke-width="1.5" 
-                stroke="currentColor" 
-                class="w-5 h-5 transition-transform" 
-                :class="{'rotate-180': open}"
-              >
-                <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 8.25l-7.5 7.5-7.5-7.5" />
-              </svg>
-            </button>
-            
-            <div 
-              x-show="open" 
-              x-transition:enter="transition ease-out duration-200" 
-              x-transition:enter-start="transform opacity-0 scale-95" 
-              x-transition:enter-end="transform opacity-100 scale-100" 
-              x-transition:leave="transition ease-in duration-150" 
-              x-transition:leave-start="transform opacity-100 scale-100"
-              x-transition:leave-end="transform opacity-0 scale-95"
-              class="mt-2 bg-zinc-800 rounded-md shadow-lg overflow-hidden z-10 relative"
-              @click.away="open = false"
-            >
-              <ul class="py-1">
-                <li>
-                  <a 
-                    href="#currently-reading" 
-                    @click="open = false"
-                    class="block px-4 py-2 text-sm text-[#939393] hover:bg-zinc-700 hover:text-orange-100 font-departure transition-colors"
-                  >
-                    Currently Reading
-                  </a>
-                </li>
-                {years.map((year) => (
-                  <li>
-                    <a 
-                      href={`#${year}`} 
-                      @click="open = false"
-                      class="block px-4 py-2 text-sm text-[#939393] hover:bg-zinc-700 hover:text-orange-100 font-departure transition-colors"
-                    >
-                      {year}
-                    </a>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </div>
+	<Head slot="head" title="Reading List" description={description} />
 
-        <!-- Right content area with book listings -->
-        <div class="md:col-span-4 space-y-12">
-          <!-- Currently Reading Section -->
-          <div id="currently-reading" class="scroll-mt-24">
-            <h2 class="text-2xl font-medium text-orange-100 mb-6">Currently Reading</h2>
-            <ul class="space-y-4">
-              {ReadingListData.currentlyReading.map((book: Book) => (
-                <li class="grid grid-cols-1 text-sm gap-2">
-                  <div class="space-y-1">
-                    <p class="text-orange-100 font-departure flex items-center">
-                      {book.title}
-                    </p>
-                    <p class="text-[#939393]">{book.author}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
-          </div>
+	<SmallHero eyebrow="Personal" title="Reading List" subtitle={description} />
 
-          {/* Year sections */}
-          {years.map((year) => {
-            const booksForYear = ReadingListData.years[year as keyof typeof ReadingListData.years] || [];
-            return (
-              <div id={year} class="scroll-mt-24">
-                <h2 class="text-2xl font-medium text-orange-100 mb-6">{year}</h2>
-                <ul class="space-y-4">
-                  {booksForYear.map((book: Book) => (
-                    <li class="grid grid-cols-1 text-sm gap-2">
-                      <div class="space-y-1">
-                        <p class="text-orange-100 font-departure flex items-center">
-                          {book.title}
-                          {book.favorite && <span class="ml-2 text-yellow-400">⭐️</span>}
-                        </p>
-                        <p class="text-[#939393]">{book.author}</p>
-                        {book.format && <p class="text-[#666] text-xs italic">{book.format}</p>}
-                      </div>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            );
-          })}
-        </div>
-      </div>
-    </div>
-  </section>
+	<section class="max-w-6xl px-6 mx-auto">
+		<!-- Year index -->
+		<nav class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-8 pb-6 border-b border-line" aria-label="Years">
+			<a href="#currently-reading" class="text-[10px] uppercase font-departure tracking-label text-cream-faint hover:text-cream transition-colors">Currently reading</a>
+			{years.map((year) => (
+				<a href={`#${year}`} class="text-[10px] font-departure tracking-label text-cream-faint hover:text-cream transition-colors">{year}</a>
+			))}
+			<span class="ml-auto text-[10px] font-departure tracking-label text-cream-faint">{total} books</span>
+		</nav>
+
+		<!-- Currently reading -->
+		<div id="currently-reading" class="scroll-mt-24">
+			<div class="flex items-baseline justify-between gap-6 pt-10 pb-5 border-b border-line">
+				<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Currently reading</h2>
+				<span class="text-[10px] font-departure tracking-label text-cream-faint">{String(ReadingListData.currentlyReading.length).padStart(2, '0')}</span>
+			</div>
+			<ul class="divide-y divide-line">
+				{ReadingListData.currentlyReading.map((book: Book) => (
+					<li class="grid grid-cols-1 gap-1 py-5 md:grid-cols-12 md:gap-8">
+						<p class="text-base text-cream md:col-span-5">{book.title}</p>
+						<p class="text-sm text-cream-muted md:col-span-5">{book.author}</p>
+						{book.format && <p class="text-xs italic text-cream-faint md:col-span-2 md:text-right">{book.format}</p>}
+					</li>
+				))}
+			</ul>
+		</div>
+
+		<!-- Years -->
+		{years.map((year) => {
+			const booksForYear = ReadingListData.years[year as keyof typeof ReadingListData.years] || [];
+			return (
+				<div id={year} class="scroll-mt-24">
+					<div class="flex items-baseline justify-between gap-6 pt-14 pb-5 border-b border-line">
+						<h2 class="text-2xl tracking-tight text-cream">{year}</h2>
+						<span class="text-[10px] font-departure tracking-label text-cream-faint">{String(booksForYear.length).padStart(2, '0')} books</span>
+					</div>
+					<ul class="divide-y divide-line">
+						{booksForYear.map((book: Book) => (
+							<li class="grid grid-cols-1 gap-1 py-5 md:grid-cols-12 md:gap-8">
+								<p class="flex items-baseline gap-2 text-base text-cream md:col-span-5">
+									<span>{book.title}</span>
+									{book.favorite && <span title="Favorite" class="text-[10px] text-cream-faint">★</span>}
+								</p>
+								<p class="text-sm text-cream-muted md:col-span-5">{book.author}</p>
+								{book.format && <p class="text-xs italic text-cream-faint md:col-span-2 md:text-right">{book.format}</p>}
+							</li>
+						))}
+					</ul>
+				</div>
+			);
+		})}
+
+		<div class="flex flex-col justify-between gap-4 py-12 mt-10 sm:flex-row sm:items-center border-t border-line">
+			<p class="text-sm text-cream-muted">The rest of the personal corner:</p>
+			<div class="flex flex-wrap gap-x-8 gap-y-3 text-sm font-departure">
+				<a href="/blog" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+					<span>Blog</span>
+					<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+				</a>
+				<a href="/now" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+					<span>Now</span>
+					<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+				</a>
+			</div>
+		</div>
+	</section>
 </LayoutLight>
-
-<style>
-	/* Smooth scrolling for anchor links */
-	html {
-		scroll-behavior: smooth;
-	}
-</style>

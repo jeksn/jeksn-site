@@ -6,63 +6,59 @@ import ArrowUpRight from '../components/ArrowUpRight.astro';
 import { getCollection } from 'astro:content';
 
 const allPosts = (await getCollection('blog')).sort((a, b) => (a.data.date < b.data.date) ? 1 : -1);
-
-const title = 'Blog';
-const subtitle = "My infrequent writings.";
 ---
 
 <LayoutLight>
-	<Head slot="head" title={title} />
-	<SmallHero title={title} subtitle={subtitle} />
-	<section class="pt-12 pb-16 px-4">
-		<div class="mt-6 max-w-screen-lg mx-auto">
-			<div class="grid grid-cols-1 md:grid-cols-5 gap-8">
-				<!-- Left sidebar with static content -->
-				<div class="md:col-span-1">
-					<div class="sticky top-24 space-y-8">
-						<div>
-							<h3 class="text-lg font-medium text-orange-100 mb-4 font-departure">Blog</h3>
-							<p class="text-sm text-[#939393] mb-4">A bit inconsistent, but thats's pretty typical when it comes to blogging.</p>
-							<button
-								aria-label="Copy RSS feed URL"
-								x-data="{ copied: false }"
-								@click="navigator.clipboard.writeText('https://jeksn.me/rss.xml'); copied = true; setTimeout(() => copied = false, 2000)"
-								class="mt-4 text-sm flex items-center gap-2 px-4 py-2 rounded-full bg-orange-100 text-zinc-900 hover:bg-orange-100/90 transition-colors">
-								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" x-show="!copied">
-									<path d="M4 11a9 9 0 0 1 9 9"></path>
-									<path d="M4 4a16 16 0 0 1 16 16"></path>
-									<circle cx="5" cy="19" r="1"></circle>
-								</svg>
-								<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" x-show="copied">
-									<path d="M20 6 9 17l-5-5"></path>
-								</svg>
-								<span x-show="!copied">RSS Feed</span>
-								<span x-show="copied">RSS copied!</span>
-							</button>
-						</div>
-					</div>
-				</div>
+	<Head slot="head" title="Blog" description="Occasional notes and longer thoughts from Johan Eriksson." />
 
-				<!-- Right content area with posts -->
-				<div class="md:col-span-4">
-					<div class="space-y-8">
-						<div>
-							<ul class="space-y-4">
-								{allPosts.map((post) => 
-									<li class="grid grid-cols-1 text-sm gap-2">
-										<div class="space-y-1">
-											<a href={`/blog/${post.id}`} class="text-orange-100 font-departure hover:underline flex gap-1"><span>{post.data.title}</span><ArrowUpRight /></a>
-											<p class="text-[#939393]">{post.data.date}</p>
-										</div>
-									</li>
-								)}
-							</ul>
+	<SmallHero
+		eyebrow="Personal"
+		title="Blog"
+		subtitle="Occasional notes, project updates and longer thoughts. A bit inconsistent, which is pretty typical for a blog."
+	/>
+
+	<section class="max-w-6xl px-6 mx-auto">
+		<div class="flex items-baseline justify-between gap-6 pt-10 pb-5 border-b border-line">
+			<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Posts</h2>
+			<a href="/rss.xml" class="group inline-flex items-center gap-1.5 text-[10px] uppercase font-departure tracking-label text-cream-faint hover:text-cream transition-colors">
+				<span>RSS</span>
+				<ArrowUpRight size={12} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+			</a>
+		</div>
+
+		<ul class="divide-y divide-line">
+			{allPosts.map((post) => (
+				<li>
+					<a href={`/blog/${post.id}`} class="group grid grid-cols-1 gap-2 py-6 md:grid-cols-12 md:gap-8 md:py-7">
+						<time datetime={post.data.date} class="text-xs font-departure text-cream-faint md:col-span-2 md:pt-1.5">{post.data.date}</time>
+						<div class="md:col-span-9">
+							<h2 class="text-xl tracking-tight text-cream-dim group-hover:text-cream transition-colors md:text-2xl">{post.data.title}</h2>
+							{post.data.description && (
+								<p class="mt-2 text-sm leading-relaxed text-cream-muted">{post.data.description}</p>
+							)}
 						</div>
-					</div>
-				</div>
+						<span class="hidden md:col-span-1 md:flex md:justify-end md:pt-1.5 text-cream-faint group-hover:text-cream transition-colors">
+							<ArrowUpRight size={16} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+						</span>
+					</a>
+				</li>
+			))}
+		</ul>
+	</section>
+
+	<section class="max-w-6xl px-6 mx-auto">
+		<div class="flex flex-col justify-between gap-4 py-12 mt-8 sm:flex-row sm:items-center border-t border-line">
+			<p class="text-sm text-cream-muted">More of the personal side of this site:</p>
+			<div class="flex flex-wrap gap-x-8 gap-y-3 text-sm font-departure">
+				<a href="/now" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+					<span>Now</span>
+					<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+				</a>
+				<a href="/reading-list" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+					<span>Reading List</span>
+					<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+				</a>
 			</div>
 		</div>
 	</section>
 </LayoutLight>
-
-
