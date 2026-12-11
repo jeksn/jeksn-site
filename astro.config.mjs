@@ -13,7 +13,7 @@ export default defineConfig({
 	'/apps': '/projects',
 	// '/blog': '/',
   },
- site: "https://jeksn.me",
+ site: "https://jek.sn",
  markdown: {
     shikiConfig: {
       theme: 'vesper',
