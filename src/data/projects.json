@@ -22,15 +22,15 @@
 			"name": "Chum",
 			"slug": "chum",
 			"kind": "macOS app",
-			"summary": "A Spotlight replacement for macOS. Search everything, act on the top result.",
+			"summary": "A Spotlight replacement for macOS. Search everything.",
 			"tags": [
 				"macOS",
 				"Productivity"
 			],
 			"logo": "/logos/chum.png",
 			"body": [
-				"Press one hotkey and type: Chum searches everything at once, covering installed apps, window commands, clipboard history, snippets, and quick calculations, then acts on the top result.",
-				"Window management ships with 27 ready-made commands, snippets expand system-wide, and a hyper key turns Caps Lock into ⌃⌥⇧⌘ for conflict-free hotkeys. A native, lightweight menu-bar app that works out of the box."
+				"Press one hotkey and type: Chum searches everything at once, covering installed apps, window commands, clipboard history, snippets, and quick calculations.",
+				"Window management with 27 ready-made commands, system-wide snippet expansion, and a hyper key that maps Caps Lock to ⌃⌥⇧⌘."
 			],
 			"url": "https://github.com/jeksn/chum"
 		},
