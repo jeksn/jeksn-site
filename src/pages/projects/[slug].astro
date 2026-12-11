@@ -3,24 +3,10 @@ import Head from '../../components/Head.astro';
 import LayoutLight from '../../layouts/LayoutLight.astro';
 import ArrowUpRight from '../../components/ArrowUpRight.astro';
 import ProjectLogo from '../../components/ProjectLogo.astro';
-import ProjectsData from '../../../public/data/projects.json';
-
-interface Project {
-	name: string;
-	slug: string;
-	kind: string;
-	summary: string;
-	tags?: string[];
-	logo?: string;
-	body: string[];
-	url?: string;
-}
+import { getVisibleProjects } from '../../lib/projects';
 
 export async function getStaticPaths() {
-	const projects = [
-		...ProjectsData.apps.map((project) => ({ ...project, group: 'Apps & tools' })),
-		...ProjectsData.smallProjects.map((project) => ({ ...project, group: 'Small projects' }))
-	];
+	const projects = getVisibleProjects();
 
 	return projects.map((project, index) => ({
 		params: { slug: project.slug },

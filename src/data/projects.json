@@ -15,7 +15,8 @@
 			"body": [
 				"Each customer gets an organization and manages its own courses, instructors and learners, while the platform operator runs the system.",
 				"Courses break into sections, lessons and topics; quizzes cover multiple choice, true/false, short answer and essays, with essays routed to a grading queue and progress rolled up per learner. Built with Laravel, Inertia, React and PostgreSQL, with Filament for platform administration and Polar for billing."
-			]
+			],
+			"hidden": true
 		},
 		{
 			"name": "Chum",

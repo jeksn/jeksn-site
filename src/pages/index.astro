@@ -4,9 +4,9 @@ import LayoutLight from '../layouts/LayoutLight.astro';
 import ArrowUpRight from '../components/ArrowUpRight.astro';
 import EmailCopy from '../components/EmailCopy.astro';
 import ProjectRow from '../components/ProjectRow.astro';
-import ProjectsData from '../../public/data/projects.json';
+import { apps, visibleProjectCount } from '../lib/projects';
 
-const selectedProjects = ProjectsData.apps.slice(0, 4);
+const selectedProjects = apps.slice(0, 4);
 
 const capabilities = [
 	{
@@ -102,7 +102,7 @@ const capabilities = [
 
 			<div class="flex justify-center pt-10">
 				<a href="/projects" class="group inline-flex items-center gap-2 pb-1 text-sm border-b font-departure text-cream-dim hover:text-cream border-line hover:border-cream/40 transition-colors">
-					<span>See all {ProjectsData.apps.length + ProjectsData.smallProjects.length} projects</span>
+					<span>See all {visibleProjectCount} projects</span>
 					<ArrowUpRight size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 				</a>
 			</div>

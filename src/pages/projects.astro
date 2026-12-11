@@ -4,10 +4,7 @@ import LayoutLight from '../layouts/LayoutLight.astro';
 import SmallHero from '../components/SmallHero.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import ArrowUpRight from '../components/ArrowUpRight.astro';
-import ProjectsData from '../../public/data/projects.json';
-
-const apps = ProjectsData.apps;
-const smallProjects = ProjectsData.smallProjects;
+import { apps, smallProjects } from '../lib/projects';
 ---
 
 <LayoutLight>
