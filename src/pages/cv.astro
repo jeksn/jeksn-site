@@ -1,7 +1,9 @@
 ---
 import Head from '../components/Head.astro';
 import LayoutLight from '../layouts/LayoutLight.astro';
+import SmallHero from '../components/SmallHero.astro';
 import ArrowUpRight from '../components/ArrowUpRight.astro';
+import EmailCopy from '../components/EmailCopy.astro';
 
 const title = 'CV';
 
@@ -9,8 +11,10 @@ const personSchema = {
 	"@context": "https://schema.org",
 	"@type": "Person",
 	"name": "Johan Eriksson",
-	"url": "https://jeksn.me",
+	"url": "https://jek.sn",
 	"email": "johan@jeksn.me",
+	"jobTitle": "Developer",
+	"description": "Independent developer in Stockholm building web services, desktop apps and developer tools.",
 	"address": {
 		"@type": "PostalAddress",
 		"addressLocality": "Stockholm",
@@ -26,152 +30,202 @@ const personSchema = {
 			"name": "Örebro Universitet"
 		}
 	],
-	"worksFor": {
-		"@type": "Organization",
-		"name": "WTMG",
-		"url": "https://wtmg.se"
-	},
 	"sameAs": [
 		"https://www.linkedin.com/in/jeksn/",
 		"https://github.com/jeksn"
 	]
 };
+
+const experience = [
+	{
+		period: '2027 –',
+		role: 'Independent developer',
+		org: 'Self-employed',
+		orgUrl: undefined,
+		points: [
+			'Independent development for clients: web services, desktop apps and tools.',
+			'Available for new projects from February 2027.'
+		]
+	},
+	{
+		period: '2018 – Jan 2027',
+		role: 'Developer',
+		org: 'WTMG',
+		orgUrl: 'https://wtmg.se',
+		points: [
+			'Designed, built and maintained websites, apps and services for clients and internal use.',
+			'Worked across a wide range of technologies and frameworks (WordPress, Laravel, Astro, React, Vue and more).',
+			'Owned projects from brief and design through implementation, launch and long-term maintenance.'
+		]
+	}
+];
+
+const education = [
+	{
+		period: '2025',
+		title: 'Cybersecurity: fundamentals and awareness',
+		org: 'Linköping Universitet (Remote)'
+	},
+	{
+		period: '2014',
+		title: '3D-graphics and Visual Effects for Video',
+		org: 'Örebro Universitet'
+	},
+	{
+		period: '2012 – 2013',
+		title: 'Bachelor of Arts, Digital media design',
+		org: 'Örebro Universitet'
+	}
+];
+
+const technical = [
+	{ label: 'Languages', value: 'PHP · TypeScript / JavaScript · Go · Rust' },
+	{ label: 'Frameworks & CMS', value: 'Laravel · React · Vue · Astro · Nest.js · Statamic · WordPress · Tailwind CSS' },
+	{ label: 'Data & infra', value: 'MySQL · PostgreSQL · SQLite · Docker · Google Cloud Platform · Terraform · CI/CD (GitHub Actions)' },
+	{ label: 'Practices', value: 'API development · Architecture · Performance optimisation · Testing · Git · Scrum / Agile (Linear, Trello)' },
+	{ label: 'Apps', value: 'Tauri (native apps) · WXT (browser extensions)' },
+	{ label: 'Design', value: 'UX/UI design · Wireframing · Figma · Penpot · Sketch' },
+	{ label: 'Agentic AI', value: 'Claude Code · OpenCode · Devin · Mistral Vibe' }
+];
+
+const facts = [
+	{ label: 'Name', value: 'Johan Eriksson' },
+	{ label: 'Location', value: 'Stockholm, Sweden' },
+	{ label: 'Role', value: 'Developer for web, desktop and tools' },
+	{ label: 'Status', value: 'Available for new projects from February 2027' }
+];
 ---
 
 <LayoutLight>
-	<Head slot="head" title={title}>
+	<Head slot="head" title={title} description="CV for Johan Eriksson, developer in Stockholm. Experience, education, technical skills and contact information.">
 		<script type="application/ld+json" set:html={JSON.stringify(personSchema)} />
 	</Head>
-	<!-- <Hero title={title}/> -->
-	<section class="pt-12 pb-16 px-4">
-		<div class="mt-6 max-w-screen-sm mx-auto">
-			<h1 class="text-2xl md:text-3xl mb-12 font-departure">{title}</h1>
-			<div class="space-y-10 mb-12">
+
+	<SmallHero
+		eyebrow="Work"
+		title="Curriculum Vitae"
+		subtitle="Developer in Stockholm with eight years of experience building websites, applications and services, moving into independent work from February 2027."
+	/>
+
+	<section class="max-w-6xl px-6 mx-auto">
+		<!-- Facts -->
+		<div class="grid grid-cols-1 gap-x-8 gap-y-6 py-10 sm:grid-cols-2 md:grid-cols-4 border-b border-line">
+			{facts.map((fact) => (
 				<div>
-					<h3 class="font-departure">Personal information</h3>
-					<div class="grid grid-cols-5 text-sm gap-6 mt-6">
-						<p class="text-[#888] col-span-1">Name</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">Johan Eriksson</p>
-						</div>
-					</div>
-					<div class="grid grid-cols-5 text-sm gap-6 mt-6">
-						<p class="text-[#888] col-span-1">Location</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">Stockholm, Sweden</p>
-						</div>
-					</div>
-					<!-- <div class="grid grid-cols-5 text-sm gap-6 mt-6">
-						<p class="text-[#888] col-span-1">Short bio</p>
-						<div class="col-span-4 space-y-1 leading-relaxed">
-							<p class="text-orange-100/80">I'm a web developer with a passion for creating beautiful and functional websites.</p>
-							<p class="text-orange-100/80">I'm originally from Örebro and moved to Stockholm in 2018.</p>
-							<p class="text-orange-100/80">I'm married and have a 3 year old son.</p>
-							<p class="text-orange-100/80">In my free time I enjoy playing disc golf, going to the gym and reading books.</p>
-						</div>
-					</div> -->
+					<p class="text-[10px] uppercase font-departure tracking-label text-cream-faint">{fact.label}</p>
+					<p class="mt-2 text-sm leading-relaxed text-cream-dim">{fact.value}</p>
 				</div>
-				<div>
-					<h3 class="font-departure">Education</h3>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">2025</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">Cybersecurity - fundamentals and awareness</p>
-							<p class="text-[#939393]">Linköping Universitet (Remote)</p>
-						</div>
-					</div>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">2014</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">3D-graphics and Visual Effects for Video</p>
-							<p class="text-[#939393]">Örebro Universitet</p>
-						</div>
-					</div>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">2012 - 2013</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">Bachelor of Arts</p>
-							<p class="text-orange-100/80">Digital media design / Media and Communication Studies </p>
-							<p class="text-[#939393]">Örebro Universitet</p>
-						</div>
-					</div>
+			))}
+		</div>
+
+		<!-- Profile -->
+		<div class="grid grid-cols-1 gap-6 py-12 md:grid-cols-12 md:gap-8 border-b border-line">
+			<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint md:col-span-3">Profile</h2>
+			<div class="md:col-span-9">
+				<p class="max-w-2xl text-base leading-relaxed text-cream-muted md:text-lg">
+					I build software end to end, from architecture and data modelling to interface design and the last detail of the frontend.
+					I like small, focused tools, clear interfaces and code that is easy to come back to.
+				</p>
+				<div class="flex flex-wrap gap-x-10 gap-y-3 mt-6 text-sm font-departure">
+					<a href="/projects" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+						<span>Projects</span>
+						<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+					</a>
+					<a href="/contact" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+						<span>Contact</span>
+						<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+					</a>
 				</div>
-				<div>
-					<h3 class="font-departure">Work experience</h3>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">2018 - Now</p>
-						<div class="col-span-4 space-y-1">
-							<a href="https://wtmg.se" class="text-orange-100 flex gap-1 hover:underline" target="_blank"><span>Developer at WTMG</span><ArrowUpRight /></a>
-							<p class="text-[#939393]">Design, build and maintain websites, apps and services for clients and internal use.</p>
-							<p class="text-[#939393]">Worked with a wide range of technologies and frameworks (Wordpress, Laravel, Astro, React, Vue etc.).</p>
+			</div>
+		</div>
+
+		<!-- Experience -->
+		<div class="grid grid-cols-1 gap-6 py-12 md:grid-cols-12 md:gap-8 border-b border-line">
+			<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint md:col-span-3">Experience</h2>
+			<div class="md:col-span-9">
+				<ul class="space-y-10">
+					{experience.map((job) => (
+						<li class="grid grid-cols-1 gap-2 sm:grid-cols-12 sm:gap-8">
+							<p class="text-xs font-departure text-cream-faint sm:col-span-3 sm:pt-1">{job.period}</p>
+							<div class="sm:col-span-9">
+								<h3 class="text-lg tracking-tight text-cream">
+									{job.orgUrl ? (
+										<a href={job.orgUrl} target="_blank" rel="noopener noreferrer" class="group inline-flex items-baseline gap-1.5 hover:text-cream/80 transition-colors">
+											<span>{job.role} at {job.org}</span>
+											<ArrowUpRight size={13} class="translate-y-0.5 text-cream-faint group-hover:text-cream transition-colors" />
+										</a>
+									) : (
+										<span>{job.role} · {job.org}</span>
+									)}
+								</h3>
+								<ul class="mt-3 space-y-2">
+									{job.points.map((point) => (
+										<li class="flex gap-3 text-sm leading-relaxed text-cream-muted">
+											<span class="mt-2 w-1 h-1 rounded-full shrink-0 bg-cream/30"></span>
+											<span>{point}</span>
+										</li>
+									))}
+								</ul>
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+
+		<!-- Education -->
+		<div class="grid grid-cols-1 gap-6 py-12 md:grid-cols-12 md:gap-8 border-b border-line">
+			<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint md:col-span-3">Education</h2>
+			<div class="md:col-span-9">
+				<ul class="space-y-8">
+					{education.map((item) => (
+						<li class="grid grid-cols-1 gap-2 sm:grid-cols-12 sm:gap-8">
+							<p class="text-xs font-departure text-cream-faint sm:col-span-3 sm:pt-1">{item.period}</p>
+							<div class="sm:col-span-9">
+								<p class="text-base text-cream">{item.title}</p>
+								<p class="mt-1 text-sm text-cream-muted">{item.org}</p>
+							</div>
+						</li>
+					))}
+				</ul>
+			</div>
+		</div>
+
+		<!-- Technical -->
+		<div class="grid grid-cols-1 gap-6 py-12 md:grid-cols-12 md:gap-8 border-b border-line">
+			<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint md:col-span-3">Technical</h2>
+			<div class="md:col-span-9">
+				<dl class="divide-y divide-line">
+					{technical.map((item) => (
+						<div class="grid grid-cols-1 gap-1 py-4 first:pt-0 last:pb-0 sm:grid-cols-12 sm:gap-8">
+							<dt class="text-xs font-departure text-cream-faint sm:col-span-3 sm:pt-0.5">{item.label}</dt>
+							<dd class="text-sm leading-relaxed text-cream-dim sm:col-span-9">{item.value}</dd>
 						</div>
-					</div>
-				</div>
-				<div>
-					<h3 class="font-departure">Technical experience</h3>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">Languages</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">PHP · TypeScript / JavaScript · Go · Rust</p>
-						</div>
-					</div>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">Frameworks<br>&amp; CMS</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">Laravel · React · Vue · Astro · Nest.js · Statamic · WordPress · Tailwind CSS</p>
-						</div>
-					</div>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">Data &amp; infra</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">MySQL · PostgreSQL · SQLite · Docker · Google Cloud Platform · Terraform · CI/CD (GitHub Actions)</p>
-						</div>
-					</div>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">Practices</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">API development · Architecture · Performance optimization · Testing · Git · Scrum/Agile (Linear, Trello)</p>
-						</div>
-					</div>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">App<br>development</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">Tauri (native apps) · WXT (browser extensions)</p>
-						</div>
-					</div>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">Design</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">UX/UI design · Wireframing · Figma · Penpot · Sketch</p>
-						</div>
-					</div>
-					<div class="grid grid-cols-5 text-sm gap-12 mt-6">
-						<p class="text-[#888] col-span-1">Agentic AI</p>
-						<div class="col-span-4 space-y-1">
-							<p class="text-orange-100">Claude Code · OpenCode · Devin · Mistral Vibe</p>
-						</div>
-					</div>
-				</div>
-				<div>
-					<h3 class="font-departure">Contact</h3>
-					<div class="grid grid-cols-5 text-sm gap-4 mt-4">
-						<p class="text-[#888] col-span-1">Email</p>
-						<div class="col-span-4">
-							<a href="mailto:johan@jeksn.me" class="text-orange-100 flex gap-1 hover:underline"><span>johan@jeksn.me</span><ArrowUpRight /></a>
-						</div>
-						<p class="text-[#888] col-span-1">LinkedIn</p>
-						<div class="col-span-4">
-							<a href="https://linkedin.com/in/jeksn" class="text-orange-100 flex gap-1 hover:underline" target="_blank"><span>jeksn</span><ArrowUpRight /></a>
-						</div>
-						<p class="text-[#888] col-span-1">GitHub</p>
-						<div class="col-span-4">
-							<a href="https://github.com/jeksn" class="text-orange-100 flex gap-1 hover:underline" target="_blank"><span>jeksn</span><ArrowUpRight /></a>
-						</div>
-					</div>
+					))}
+				</dl>
+			</div>
+		</div>
+
+		<!-- Contact -->
+		<div class="grid grid-cols-1 gap-6 py-12 md:grid-cols-12 md:gap-8">
+			<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint md:col-span-3">Contact</h2>
+			<div class="md:col-span-9">
+				<EmailCopy size="lg" />
+				<div class="flex flex-wrap gap-x-10 gap-y-3 mt-6 text-sm font-departure">
+					<a href="https://www.linkedin.com/in/jeksn/" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+						<span>LinkedIn</span>
+						<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+					</a>
+					<a href="https://github.com/jeksn" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+						<span>GitHub</span>
+						<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+					</a>
+					<a href="https://bsky.app/profile/jeksn.bsky.social" target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+						<span>Bluesky</span>
+						<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+					</a>
 				</div>
 			</div>
 		</div>
 	</section>
 </LayoutLight>
-
-
