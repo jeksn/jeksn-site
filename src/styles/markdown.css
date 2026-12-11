@@ -5,29 +5,52 @@
 	@apply list-outside list-disc;
 }
 .markdown h1 {
-	@apply text-4xl mt-12 mb-4;
+	@apply text-4xl mt-12 mb-4 tracking-tight;
 }
 .markdown h2 {
-	@apply text-3xl mt-12 mb-4;
+	@apply text-3xl mt-12 mb-4 tracking-tight;
 }
 .markdown h3 {
-	@apply text-2xl mt-8 mb-4;
+	@apply text-2xl mt-8 mb-4 tracking-tight;
 }
 .markdown h4 {
 	@apply text-xl mt-6;
 }
 .markdown p {
-	@apply text-base mb-6 text-orange-100/90 leading-relaxed;
+	@apply text-base mb-6 text-cream-dim leading-relaxed;
 }
 .markdown a {
-	@apply underline underline-offset-2;
+	@apply text-cream underline underline-offset-4 decoration-cream/30 hover:decoration-cream transition-colors;
 }
 .markdown pre {
-	@apply card px-6 py-2 rounded-sm mb-4;
+	@apply bg-ink-950 border-y border-line px-6 py-4 mb-6 overflow-x-auto;
+}
+.markdown :not(pre) > code {
+	@apply bg-cream/[0.07] px-1.5 py-0.5 text-[0.875em] text-cream;
+	font-family: var(--font-jetbrains-mono), ui-monospace, monospace;
+}
+.markdown strong {
+	@apply text-cream font-medium;
+}
+.markdown hr {
+	@apply my-10 border-line;
+}
+.markdown table {
+	@apply w-full mb-6 text-sm border-collapse;
+}
+.markdown th,
+.markdown td {
+	@apply py-2 pr-4 text-left border-b border-line;
+}
+.markdown th {
+	@apply font-departure text-[10px] uppercase tracking-label text-cream-faint;
 }
 .markdown pre > code > span > span {
 	font-family: var(--font-jetbrains-mono);
 }
 .markdown blockquote {
-	@apply border-l-8 border-white/20 bg-gray-800 rounded-sm mb-6 px-8 py-4;
+	@apply border-l border-cream/30 pl-6 my-8 text-cream-muted italic;
+}
+.markdown img {
+	@apply w-full h-auto;
 }

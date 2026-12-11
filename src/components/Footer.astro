@@ -4,32 +4,80 @@ import ArrowUpRight from './ArrowUpRight.astro';
 
 const year = new Date().getFullYear();
 
+const workLinks = [
+	{ name: 'Projects', url: '/projects' },
+	{ name: 'CV', url: '/cv' },
+	{ name: 'Contact', url: '/contact' }
+];
+
+const personalLinks = [
+	{ name: 'Blog', url: '/blog' },
+	{ name: 'Now', url: '/now' },
+	{ name: 'Reading List', url: '/reading-list' }
+];
+
 const socials = [
+	{ name: 'GitHub', url: 'https://github.com/jeksn' },
 	{ name: 'LinkedIn', url: 'https://www.linkedin.com/in/jeksn/' },
-	{ name: 'Bluesky', url: 'https://bsky.app/profile/jeksn.bsky.social' },
-	{ name: 'GitHub', url: 'https://github.com/jeksn' }
+	{ name: 'Bluesky', url: 'https://bsky.app/profile/jeksn.bsky.social' }
 ];
 ---
 
-<footer class="w-full pt-0 pb-6 px-4 text-orange-100 z-10 bg-black/20">
-	<div class="max-w-screen-lg py-6 mx-auto">
-		<div class="flex flex-col items-center justify-center mt-6">
-			<h3 class="text-orange-100 font-departure mb-4">Find me here:</h3>
-			<div class="flex items-center justify-center gap-6">
-				{socials.map((link) => (
-					<a href={link.url} target="_blank" rel="noopener noreferrer" class="text-sm text-orange-100/70 hover:text-orange-100 font-departure flex items-center gap-1 transition-colors">
-						<span>{link.name}</span>
-						<ArrowUpRight />
-					</a>
-				))}
+<footer class="border-t border-line mt-24">
+	<div class="max-w-6xl px-6 py-14 mx-auto">
+		<div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-12">
+			<div class="lg:col-span-5">
+				<a href="/" class="text-xl font-departure text-cream">jek<span class="text-cream-faint">.sn</span></a>
+				<p class="mt-4 max-w-xs text-sm leading-relaxed text-cream-muted">
+					Independent developer in Stockholm. Building web services, desktop apps and tools that get out of the way.
+				</p>
+				<p class="flex items-center gap-2 mt-6 text-xs font-departure text-cream-dim">
+					<span class="relative flex w-1.5 h-1.5">
+						<span class="absolute inline-flex w-full h-full rounded-full bg-emerald-300/60 animate-ping"></span>
+						<span class="relative inline-flex w-1.5 h-1.5 rounded-full bg-emerald-300"></span>
+					</span>
+					Available for new projects from Feb 2027
+				</p>
 			</div>
+
+			<nav class="lg:col-span-2" aria-label="Work">
+				<h2 class="mb-4 text-[10px] uppercase font-departure tracking-label text-cream-faint">Work</h2>
+				<ul class="space-y-2.5">
+					{workLinks.map((link) => (
+						<li><a href={link.url} class="text-sm text-cream-dim hover:text-cream transition-colors">{link.name}</a></li>
+					))}
+					<li><a href="mailto:johan@jeksn.me" class="text-sm text-cream-dim hover:text-cream transition-colors">Email</a></li>
+				</ul>
+			</nav>
+
+			<nav class="lg:col-span-2" aria-label="Personal">
+				<h2 class="mb-4 text-[10px] uppercase font-departure tracking-label text-cream-faint">Personal</h2>
+				<ul class="space-y-2.5">
+					{personalLinks.map((link) => (
+						<li><a href={link.url} class="text-sm text-cream-dim hover:text-cream transition-colors">{link.name}</a></li>
+					))}
+				</ul>
+			</nav>
+
+			<nav class="lg:col-span-3" aria-label="Elsewhere">
+				<h2 class="mb-4 text-[10px] uppercase font-departure tracking-label text-cream-faint">Elsewhere</h2>
+				<ul class="space-y-2.5">
+					{socials.map((link) => (
+						<li>
+							<a href={link.url} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1 text-sm text-cream-dim hover:text-cream transition-colors">
+								<span>{link.name}</span>
+								<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+							</a>
+						</li>
+					))}
+				</ul>
+			</nav>
 		</div>
-		<div class="flex flex-col items-center justify-center gap-y-4 mt-10">
-			<span class="text-xs text-orange-100/70 font-departure">*The design and layout is never finished and might change at any time.</span>
-			<span class="text-sm text-orange-100/70 font-departure">Copyright © {year} Johan Eriksson / jeksn</span>
+
+		<div class="flex flex-col gap-3 pt-6 mt-14 text-xs border-t border-line sm:flex-row sm:items-center sm:justify-between font-departure text-cream-faint">
+			<span>© {year} Johan Eriksson / jeksn</span>
+			<span>The design is never finished. It might change at any time.</span>
 		</div>
 		<ScrollToTop />
 	</div>
 </footer>
-</body>
-</html>

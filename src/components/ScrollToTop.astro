@@ -1,19 +1,16 @@
 <button
   aria-label="Scroll to top"
   x-data="{ showButton: false }"
-  x-init="window.addEventListener('scroll', () => { showButton = window.scrollY > 50 })"
+  x-init="window.addEventListener('scroll', () => { showButton = window.scrollY > 600 })"
   @click="window.scrollTo({top: 0, behavior: 'smooth'})"
   x-show="showButton"
   x-transition:enter="transition ease-out duration-300"
-  x-transition:enter-start="opacity-0 transform translate-y-2"
-  x-transition:enter-end="opacity-100 transform translate-y-0"
-  x-transition:leave="transition ease-in duration-300"
-  x-transition:leave-start="opacity-100 transform translate-y-0"
-  x-transition:leave-end="opacity-0 transform translate-y-2"
-  class="fixed bottom-8 right-8 bg-black/20 hover:bg-black/30 hover:border-white/20 backdrop-blur border border-white/10 text-orange-100 h-12 flex items-center justify-center rounded-xl transition-colors">
-  <div class="flex items-center justify-center gap-2">
-    <div class="flex items-center justify-center w-12">
-      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h14"/><path d="m18 13-6-6-6 6"/><path d="M12 7v14"/></svg>
-    </div>
-  </div>
+  x-transition:enter-start="opacity-0"
+  x-transition:enter-end="opacity-100"
+  x-transition:leave="transition ease-in duration-200"
+  x-transition:leave-start="opacity-100"
+  x-transition:leave-end="opacity-0"
+  class="fixed bottom-6 right-6 z-40 flex items-center gap-2 px-3 py-2 text-[10px] uppercase tracking-label font-departure text-cream-muted bg-ink/70 backdrop-blur hover:text-cream transition-colors">
+  <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"><path d="M12 19V5"/><path d="m5 12 7-7 7 7"/></svg>
+  <span>Top</span>
 </button>

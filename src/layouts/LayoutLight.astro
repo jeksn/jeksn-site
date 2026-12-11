@@ -5,12 +5,11 @@ import Footer from '../components/Footer.astro';
 <!doctype html>
 <html lang="en">
 	<slot name="head" />
-	<body>
+	<body class="bg-ink text-cream antialiased">
 		<Header />
-		<div class="bg-zinc-900 min-h-[70vh]">
+		<main class="min-h-[70vh]">
 			<slot />
-		</div>
+		</main>
 		<Footer />
 	</body>
 </html>
-

@@ -16,7 +16,7 @@ export default defineConfig({
  site: "https://jeksn.me",
  markdown: {
     shikiConfig: {
-      theme: 'nord',
+      theme: 'vesper',
     },
   },
   fonts: [
