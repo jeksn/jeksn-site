@@ -1,7 +1,6 @@
 ---
 import ScrollToTop from './ScrollToTop.astro';
 import ArrowUpRight from './ArrowUpRight.astro';
-import EmailCopy from './EmailCopy.astro';
 
 const year = new Date().getFullYear();
 
@@ -47,7 +46,6 @@ const socials = [
 					{workLinks.map((link) => (
 						<li><a href={link.url} class="text-sm text-cream-dim hover:text-cream transition-colors">{link.name}</a></li>
 					))}
-					<li><EmailCopy showEmail={false} size="sm" variant="muted" /></li>
 				</ul>
 			</nav>
 
