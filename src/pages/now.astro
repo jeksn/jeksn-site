@@ -21,10 +21,9 @@ const subtitle = "What I'm currently focusing on.";
 		</div>
 
 		<ul class="divide-y divide-line">
-			{NowData.map((item, i) => (
+			{NowData.map((item) => (
 				<li class="grid grid-cols-1 gap-2 py-7 md:grid-cols-12 md:gap-8">
-					<div class="flex items-baseline gap-4 md:col-span-4">
-						<span class="text-[10px] font-departure tracking-label text-cream-faint">{String(i + 1).padStart(2, '0')}</span>
+					<div class="md:col-span-4">
 						<h3 class="text-base tracking-tight text-cream">{item.name}</h3>
 					</div>
 					<p class="text-sm leading-relaxed text-cream-muted md:col-span-8 md:text-[15px]">{item.description}</p>

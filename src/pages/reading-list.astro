@@ -15,7 +15,6 @@ interface Book {
 const description = ReadingListData.metadata.description;
 
 const years = Object.keys(ReadingListData.years).sort((a, b) => Number(b) - Number(a));
-const total = years.reduce((sum, year) => sum + (ReadingListData.years[year as keyof typeof ReadingListData.years] || []).length, 0);
 ---
 
 <LayoutLight>
@@ -30,14 +29,12 @@ const total = years.reduce((sum, year) => sum + (ReadingListData.years[year as k
 			{years.map((year) => (
 				<a href={`#${year}`} class="text-[10px] font-departure tracking-label text-cream-faint hover:text-cream transition-colors">{year}</a>
 			))}
-			<span class="ml-auto text-[10px] font-departure tracking-label text-cream-faint">{total} books</span>
 		</nav>
 
 		<!-- Currently reading -->
 		<div id="currently-reading" class="scroll-mt-24">
-			<div class="flex items-baseline justify-between gap-6 pt-10 pb-5 border-b border-line">
+			<div class="pt-10 pb-5 border-b border-line">
 				<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Currently reading</h2>
-				<span class="text-[10px] font-departure tracking-label text-cream-faint">{String(ReadingListData.currentlyReading.length).padStart(2, '0')}</span>
 			</div>
 			<ul class="divide-y divide-line">
 				{ReadingListData.currentlyReading.map((book: Book) => (
@@ -55,9 +52,8 @@ const total = years.reduce((sum, year) => sum + (ReadingListData.years[year as k
 			const booksForYear = ReadingListData.years[year as keyof typeof ReadingListData.years] || [];
 			return (
 				<div id={year} class="scroll-mt-24">
-					<div class="flex items-baseline justify-between gap-6 pt-14 pb-5 border-b border-line">
+					<div class="pt-14 pb-5 border-b border-line">
 						<h2 class="text-2xl tracking-tight text-cream">{year}</h2>
-						<span class="text-[10px] font-departure tracking-label text-cream-faint">{String(booksForYear.length).padStart(2, '0')} books</span>
 					</div>
 					<ul class="divide-y divide-line">
 						{booksForYear.map((book: Book) => (
