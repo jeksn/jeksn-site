@@ -32,6 +32,20 @@ const capabilities = [
 		<div class="absolute inset-0 bg-grid mask-fade-radial opacity-70" aria-hidden="true"></div>
 		<div class="absolute -top-56 left-1/2 h-[480px] w-[900px] -translate-x-1/2 rounded-full bg-cream/[0.035] blur-3xl pointer-events-none" aria-hidden="true"></div>
 
+		<!-- Background video: CRT with a rotating wireframe cube -->
+		<div class="absolute inset-y-0 right-0 hidden w-[58%] pointer-events-none md:block motion-reduce:hidden" aria-hidden="true">
+			<video
+				class="hero-video w-full h-full object-cover opacity-40"
+				src="/videos/hero.mp4"
+				autoplay
+				muted
+				loop
+				playsinline
+				preload="metadata"
+				tabindex="-1"
+			></video>
+		</div>
+
 		<div class="relative max-w-6xl px-6 pt-20 pb-16 mx-auto md:pt-32 md:pb-24">
 			<p class="flex items-center gap-3 text-[10px] uppercase font-departure tracking-label text-cream-muted">
 				<span>Johan Eriksson</span>
@@ -62,7 +76,7 @@ const capabilities = [
 		</div>
 
 		<!-- Facts row -->
-		<div class="relative border-t border-line">
+		<div class="relative border-t border-line bg-ink">
 			<div class="grid max-w-6xl grid-cols-1 mx-auto divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
 				<div class="px-6 py-5">
 					<p class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Based in</p>
@@ -156,3 +170,10 @@ const capabilities = [
 		</div>
 	</section>
 </LayoutLight>
+
+<style>
+	.hero-video {
+		-webkit-mask-image: linear-gradient(to right, transparent 0%, #000 55%);
+		mask-image: linear-gradient(to right, transparent 0%, #000 55%);
+	}
+</style>
