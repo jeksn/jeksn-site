@@ -7,9 +7,6 @@ Last updated: December 2026.
 - [ ] **Laroo:** finish the product, then remove `"hidden": true` from its entry
       in `src/data/projects.json`, add the public `url`, and rebuild. Check
       the home page count and `/projects/laroo/` after unhiding.
-- [ ] **Email domain:** decide whether the address stays `johan@jeksn.me` or
-      moves to `johan@jek.sn`. If it moves, update `EmailCopy.astro`, the
-      header, footer, contact page, CV schema and all `mailto:` links.
 - [ ] **Domain cutover:** confirm DNS and hosting for `jek.sn`, set up a
       redirect from `jeksn.me`, and verify canonical URLs and the sitemap.
       `astro.config.mjs` already points at `https://jek.sn`.
@@ -50,5 +47,7 @@ Last updated: December 2026.
 - [x] Rebuilt the CV and added a dedicated contact page.
 - [x] Added Laroo content, currently hidden.
 - [x] Switched the canonical domain to jek.sn.
+- [x] Moved the email to johan@jek.sn and made all email interactions
+      copy-only, with no mailto links.
 - [x] Removed the now and reading list counts and the footer disclaimer.
 - [x] Removed Alpinist and Hat Stack from the catalogue.

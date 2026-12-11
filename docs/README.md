@@ -7,7 +7,7 @@ up in a new session.
 - Repo: `jeksn` (Astro, static build)
 - Package manager: pnpm
 - Node: 22 (see `statichost.yml`)
-- Email shown on the site: **johan@jeksn.me** (not yet moved to jek.sn)
+- Email shown on the site: **johan@jek.sn**
 
 ## Commands
 
@@ -48,6 +48,8 @@ docs/               this folder
 - Headings use Space Grotesk, labels use Departure Mono, body copy uses Supreme.
 - Container is `max-w-6xl px-6`.
 - **No em dashes** in copy. Use commas, periods or colons.
+- **No `mailto:` links.** Email is copy-only: use `EmailCopy.astro`, which
+  writes the address to the clipboard and shows a copied state.
 - Avoid the word "freelance" in availability copy. Johan is open to new
   opportunities and will also do hourly work for his previous employer.
   Current wording: "open to new opportunities" and "Available from Feb 2027".
