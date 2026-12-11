@@ -37,16 +37,18 @@
 			"name": "Feedwire",
 			"slug": "feedwire",
 			"kind": "macOS app",
-			"summary": "A lightweight, native RSS and Atom reader for macOS.",
+			"summary": "A lightweight, native RSS and Atom reader for macOS, with a terminal client.",
 			"tags": [
 				"Tauri",
 				"React",
-				"Rust"
+				"Rust",
+				"Ratatui"
 			],
 			"logo": "/logos/feedwire.png",
 			"body": [
 				"Add feeds by URL and YouTube channels become feeds automatically. Organise them into folders and read in a built-in pane with unread-first sorting and bookmarks.",
-				"Articles can be filtered by rule, and everything imports and exports as OPML. Built with Tauri, React, and Rust."
+				"Articles can be filtered by rule, and everything imports and exports as OPML. Built with Tauri, React, and Rust.",
+				"It also ships a Ratatui-based terminal client that shares the same SQLite database, so the GUI and TUI stay in sync while either one is running."
 			],
 			"url": "https://github.com/jeksn/feedwire"
 		},
