@@ -13,7 +13,7 @@
 			],
 			"logo": "/logos/laroo.svg",
 			"body": [
-				"A hosted, multi-tenant learning platform. Each customer gets an organization and manages its own courses, instructors and learners, while the platform operator runs the system.",
+				"Each customer gets an organization and manages its own courses, instructors and learners, while the platform operator runs the system.",
 				"Courses break into sections, lessons and topics; quizzes cover multiple choice, true/false, short answer and essays, with essays routed to a grading queue and progress rolled up per learner. Built with Laravel, Inertia, React and PostgreSQL, with Filament for platform administration and Polar for billing."
 			]
 		},
@@ -28,7 +28,7 @@
 			],
 			"logo": "/logos/chum.png",
 			"body": [
-				"A Spotlight replacement for macOS. Press one hotkey and type: Chum searches everything at once, covering installed apps, window commands, clipboard history, snippets, and quick calculations, then acts on the top result.",
+				"Press one hotkey and type: Chum searches everything at once, covering installed apps, window commands, clipboard history, snippets, and quick calculations, then acts on the top result.",
 				"Window management ships with 27 ready-made commands, snippets expand system-wide, and a hyper key turns Caps Lock into ⌃⌥⇧⌘ for conflict-free hotkeys. A native, lightweight menu-bar app that works out of the box."
 			],
 			"url": "https://github.com/jeksn/chum"
@@ -45,7 +45,7 @@
 			],
 			"logo": "/logos/feedwire.png",
 			"body": [
-				"A lightweight, native RSS and Atom reader for macOS. Add feeds by URL and YouTube channels become feeds automatically. Organise them into folders and read in a built-in pane with unread-first sorting and bookmarks.",
+				"Add feeds by URL and YouTube channels become feeds automatically. Organise them into folders and read in a built-in pane with unread-first sorting and bookmarks.",
 				"Articles can be filtered by rule, and everything imports and exports as OPML. Built with Tauri, React, and Rust."
 			],
 			"url": "https://github.com/jeksn/feedwire"
@@ -62,7 +62,7 @@
 			],
 			"logo": "/logos/billy.png",
 			"body": [
-				"An ebook library manager for EPUB and PDF. A Calibre-style library without the bloat: import books or whole folders, keep them in a self-contained folder layout, and search with author, format, and year filters.",
+				"A Calibre-style library without the bloat: import books or whole folders, keep them in a self-contained folder layout, and search with author, format, and year filters.",
 				"Built with Tauri, React, and Rust."
 			],
 			"url": "https://github.com/jeksn/billy"
@@ -78,7 +78,7 @@
 			],
 			"logo": "/logos/splash.png",
 			"body": [
-				"A minimal comic reader for macOS. A fast, distraction-free reader for CBZ, CBR, and PDF comics. Local-first, so your library, reading progress, and settings never leave your machine.",
+				"A fast, distraction-free reader for CBZ, CBR, and PDF comics. Local-first, so your library, reading progress, and settings never leave your machine.",
 				"Library folders become stack tiles, with favorites, read-later lists, and page, spread, and scroll modes. Native macOS app."
 			]
 		},
@@ -94,7 +94,7 @@
 			],
 			"logo": "/logos/runningback.png",
 			"body": [
-				"See which of your projects have dev servers running. One Go binary detects every dev server on your machine, a terminal TUI shows them with their URLs, and a small macOS menu-bar app keeps a live count without jumping into each project."
+				"One Go binary detects every dev server on your machine, a terminal TUI shows them with their URLs, and a small macOS menu-bar app keeps a live count without jumping into each project."
 			],
 			"url": "https://github.com/jeksn/runningback"
 		},
@@ -109,7 +109,7 @@
 			],
 			"logo": "/logos/pho.png",
 			"body": [
-				"A photo import and management app. Detects camera cards, copies files into a dated folder library, and skips duplicates by hashing everything.",
+				"Detects camera cards, copies files into a dated folder library, and skips duplicates by hashing everything.",
 				"Shots are grouped by filename stem (RAW + JPEG + sidecars are one shot) and reviewed one by one with keep/discard. Sessions persist so you can resume later. Built with Tauri v2 on macOS."
 			],
 			"url": "https://github.com/jeksn/pho"
@@ -142,7 +142,7 @@
 			],
 			"logo": "/logos/blockera.png",
 			"body": [
-				"A browser extension that blocks distracting sites with a dismissible blur overlay. Sites are organised into block groups, each with its own rules: temporary access, daily limits, delays, and active hours.",
+				"Sites are organised into block groups, each with its own rules: temporary access, daily limits, delays, and active hours. Blocked sites get a dismissible blur overlay.",
 				"Built with WXT, React, and TypeScript."
 			],
 			"url": "https://github.com/jeksn/blockera"
@@ -158,7 +158,7 @@
 			],
 			"logo": "/logos/eklipse.png",
 			"body": [
-				"A browser extension for improving YouTube: hide the home feed, limit recommendations, disable autoplay, remove Shorts, and more.",
+				"Hide the home feed, limit recommendations, disable autoplay, remove Shorts, and more.",
 				"Strips away distractions and puts you back in control of your YouTube experience."
 			],
 			"url": "https://github.com/jeksn/eklipse"
@@ -172,7 +172,7 @@
 				"Web"
 			],
 			"body": [
-				"Small site that displays the week number."
+				"Just the week number, nothing else."
 			],
 			"url": "https://week.jeksn.me"
 		}

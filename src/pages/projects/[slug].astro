@@ -90,17 +90,6 @@ const linkLabel = isSourceLink ? 'View source' : 'Visit site';
 						</dd>
 					</div>
 				)}
-				{project.url && (
-					<div>
-						<dt class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Link</dt>
-						<dd class="mt-2">
-							<a href={project.url} target="_blank" rel="noopener noreferrer" class="group inline-flex items-center gap-1.5 text-sm text-cream-dim hover:text-cream transition-colors">
-								<span>{linkLabel}</span>
-								<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-							</a>
-						</dd>
-					</div>
-				)}
 			</dl>
 
 			<div class="md:col-span-8 md:col-start-5">
