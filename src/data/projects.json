@@ -174,8 +174,8 @@
 			"kind": "Micro site",
 			"summary": "A tiny site that shows the current week number.",
 			"tags": [
-				"Nuxt",
-				"Vue",
+				"Next.js",
+				"React",
 				"Tailwind CSS"
 			],
 			"body": [
