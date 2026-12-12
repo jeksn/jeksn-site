@@ -107,6 +107,11 @@ See [projects.md](projects.md) for the current catalogue and the Laroo status.
   (`uploads/*.mp4`), compressed to 1280px and looped forward/reverse for a
   seamless cycle. It is hidden on mobile and for reduced motion.
 
+## Deployment
+
+See [deployment.md](deployment.md). Fonts are self-hosted because the Laravel
+Cloud builder cannot reach the font CDN.
+
 ## Roadmap
 
 See [roadmap.md](roadmap.md).
