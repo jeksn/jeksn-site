@@ -97,6 +97,9 @@ See [projects.md](projects.md) for the current catalogue and the Laroo status.
   chunk before.
 - `src/data/projects.json` is formatted with tabs. Scripted JSON edits can
   expand inline arrays; check the diff before committing.
+- Tailwind 4 runs through `@tailwindcss/postcss`. Theme tokens still live in
+  `tailwind.config.mjs` and are pulled in with `@config` in
+  `src/styles/global.css`.
 - Alpinist and Hat Stack were removed from the catalogue as unmaintained.
   `https://week.jeksn.me` is still used by the Weeek entry.
 - `public/og.png` is still from the old design and may show the old domain.
