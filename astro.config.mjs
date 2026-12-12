@@ -33,19 +33,40 @@ export default defineConfig({
       }
     },
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.local(),
       name: "Inter",
       cssVariable: "--font-inter",
+      options: {
+        variants: [{
+          src: ['./src/assets/fonts/inter-400.woff2'],
+          weight: '400',
+          style: 'normal'
+        }]
+      }
     },
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.local(),
       name: "Space Grotesk",
       cssVariable: "--font-space-grotesk",
+      options: {
+        variants: [{
+          src: ['./src/assets/fonts/space-grotesk-400.woff2'],
+          weight: '400',
+          style: 'normal'
+        }]
+      }
     },
     {
-      provider: fontProviders.fontsource(),
+      provider: fontProviders.local(),
       name: "JetBrains Mono",
       cssVariable: "--font-jetbrains-mono",
+      options: {
+        variants: [{
+          src: ['./src/assets/fonts/jetbrains-mono-400.woff2'],
+          weight: '400',
+          style: 'normal'
+        }]
+      }
     },
   ]
 });
