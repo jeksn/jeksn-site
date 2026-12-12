@@ -19,8 +19,8 @@ const allPosts = (await getCollection('blog')).sort((a, b) => (a.data.date < b.d
 
 	<section class="max-w-6xl px-6 mx-auto">
 		<div class="flex items-baseline justify-between gap-6 pt-10 pb-5 border-b border-line">
-			<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Posts</h2>
-			<a href="/rss.xml" class="group inline-flex items-center gap-1.5 text-[10px] uppercase font-departure tracking-label text-cream-faint hover:text-cream transition-colors">
+			<h2 class="text-xs uppercase font-departure tracking-label text-cream-faint">Posts</h2>
+			<a href="/rss.xml" class="group inline-flex items-center gap-1.5 text-xs uppercase font-departure tracking-label text-cream-faint hover:text-cream transition-colors">
 				<span>RSS</span>
 				<ArrowUpRight size={12} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 			</a>

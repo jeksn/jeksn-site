@@ -25,16 +25,16 @@ const years = Object.keys(ReadingListData.years).sort((a, b) => Number(b) - Numb
 	<section class="max-w-6xl px-6 mx-auto">
 		<!-- Year index -->
 		<nav class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-8 pb-6 border-b border-line" aria-label="Years">
-			<a href="#currently-reading" class="text-[10px] uppercase font-departure tracking-label text-cream-faint hover:text-cream transition-colors">Currently reading</a>
+			<a href="#currently-reading" class="text-xs uppercase font-departure tracking-label text-cream-faint hover:text-cream transition-colors">Currently reading</a>
 			{years.map((year) => (
-				<a href={`#${year}`} class="text-[10px] font-departure tracking-label text-cream-faint hover:text-cream transition-colors">{year}</a>
+				<a href={`#${year}`} class="text-xs font-departure tracking-label text-cream-faint hover:text-cream transition-colors">{year}</a>
 			))}
 		</nav>
 
 		<!-- Currently reading -->
 		<div id="currently-reading" class="scroll-mt-24">
 			<div class="pt-10 pb-5 border-b border-line">
-				<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Currently reading</h2>
+				<h2 class="text-xs uppercase font-departure tracking-label text-cream-faint">Currently reading</h2>
 			</div>
 			<ul class="divide-y divide-line">
 				{ReadingListData.currentlyReading.map((book: Book) => (
@@ -60,7 +60,7 @@ const years = Object.keys(ReadingListData.years).sort((a, b) => Number(b) - Numb
 							<li class="grid grid-cols-1 gap-1 py-5 md:grid-cols-12 md:gap-8">
 								<p class="flex items-baseline gap-2 text-base text-cream md:col-span-5">
 									<span>{book.title}</span>
-									{book.favorite && <span title="Favorite" class="text-[10px] text-cream-faint">★</span>}
+									{book.favorite && <span title="Favorite" class="text-xs text-cream-faint">★</span>}
 								</p>
 								<p class="text-sm text-cream-muted md:col-span-5">{book.author}</p>
 								{book.format && <p class="text-xs italic text-cream-faint md:col-span-2 md:text-right">{book.format}</p>}

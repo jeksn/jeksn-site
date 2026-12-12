@@ -12,7 +12,7 @@ const { eyebrow, title, subtitle, align = 'left' } = Astro.props;
 <header class="border-b border-line">
 	<div class:list={['max-w-6xl mx-auto px-6 pt-16 pb-12 md:pt-24 md:pb-16', align === 'center' && 'text-center']}>
 		{eyebrow && (
-			<p class="text-[10px] uppercase font-departure tracking-label text-cream-faint mb-6">{eyebrow}</p>
+			<p class="text-xs uppercase font-departure tracking-label text-cream-faint mb-6">{eyebrow}</p>
 		)}
 		<h1 class="max-w-3xl text-4xl tracking-tight md:text-5xl text-balance">{title}</h1>
 		{subtitle && (

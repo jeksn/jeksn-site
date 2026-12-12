@@ -19,8 +19,8 @@ import { apps, smallProjects } from '../lib/projects';
 	<section class="max-w-6xl px-6 mx-auto">
 		<div class="pt-16 md:pt-20">
 			<div class="flex items-baseline justify-between gap-6 pb-5">
-				<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Apps &amp; tools</h2>
-				<span class="text-[10px] font-departure tracking-label text-cream-faint">{String(apps.length).padStart(2, '0')}</span>
+				<h2 class="text-xs uppercase font-departure tracking-label text-cream-faint">Apps &amp; tools</h2>
+				<span class="text-xs font-departure tracking-label text-cream-faint">{String(apps.length).padStart(2, '0')}</span>
 			</div>
 			<div class="border-b border-line">
 				{apps.map((project) => (
@@ -34,8 +34,8 @@ import { apps, smallProjects } from '../lib/projects';
 		<section class="max-w-6xl px-6 mx-auto">
 			<div class="pt-16 md:pt-24">
 				<div class="flex items-baseline justify-between gap-6 pb-5">
-					<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Small projects</h2>
-					<span class="text-[10px] font-departure tracking-label text-cream-faint">{String(smallProjects.length).padStart(2, '0')}</span>
+					<h2 class="text-xs uppercase font-departure tracking-label text-cream-faint">Small projects</h2>
+					<span class="text-xs font-departure tracking-label text-cream-faint">{String(smallProjects.length).padStart(2, '0')}</span>
 				</div>
 				<div class="border-b border-line">
 					{smallProjects.map((project) => (

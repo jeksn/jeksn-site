@@ -47,7 +47,7 @@ const capabilities = [
 		</div>
 
 		<div class="relative max-w-6xl px-6 pt-20 pb-16 mx-auto md:pt-32 md:pb-24">
-			<p class="flex items-center gap-3 text-[10px] uppercase font-departure tracking-label text-cream-muted">
+			<p class="flex items-center gap-3 text-xs uppercase font-departure tracking-label text-cream-muted">
 				<span>Johan Eriksson</span>
 				<span class="w-6 h-px bg-cream/25"></span>
 				<span>Developer</span>
@@ -68,17 +68,17 @@ const capabilities = [
 		<div class="relative border-t border-line bg-ink">
 			<div class="grid max-w-6xl grid-cols-1 mx-auto divide-y divide-line sm:grid-cols-3 sm:divide-x sm:divide-y-0">
 				<div class="px-6 py-5">
-					<p class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Based in</p>
+					<p class="text-xs uppercase font-departure tracking-label text-cream-faint">Based in</p>
 					<p class="mt-2 text-sm font-departure text-cream-dim">Stockholm, Sweden</p>
 				</div>
 				<div class="px-6 py-5">
-					<p class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Availability</p>
+					<p class="text-xs uppercase font-departure tracking-label text-cream-faint">Availability</p>
 					<p class="mt-2 text-sm font-departure text-cream-dim">
 						<span class="bg-cream px-1.5 py-0.5 text-ink">Available from Feb 2027</span>
 					</p>
 				</div>
 				<div class="px-6 py-5">
-					<p class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Focus</p>
+					<p class="text-xs uppercase font-departure tracking-label text-cream-faint">Focus</p>
 					<p class="mt-2 text-sm font-departure text-cream-dim">Web · Desktop · Tools</p>
 				</div>
 			</div>
@@ -89,7 +89,7 @@ const capabilities = [
 	<section id="work" class="scroll-mt-16">
 		<div class="max-w-6xl px-6 pt-16 mx-auto md:pt-24">
 			<div class="flex items-baseline justify-between gap-6 pb-5">
-				<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Selected work</h2>
+				<h2 class="text-xs uppercase font-departure tracking-label text-cream-faint">Selected work</h2>
 				<a href="/projects" class="group inline-flex items-center gap-1.5 text-xs font-departure text-cream-muted hover:text-cream transition-colors">
 					<span>All projects</span>
 					<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
@@ -114,7 +114,7 @@ const capabilities = [
 	<!-- Capabilities -->
 	<section class="mt-20 border-t border-line md:mt-28">
 		<div class="max-w-6xl px-6 pt-16 mx-auto md:pt-24">
-			<h2 class="text-[10px] uppercase font-departure tracking-label text-cream-faint">What I do</h2>
+			<h2 class="text-xs uppercase font-departure tracking-label text-cream-faint">What I do</h2>
 			<p class="max-w-2xl mt-6 text-2xl leading-snug tracking-tight md:text-3xl text-balance">
 				One person, from the first sketch to the deployed product.
 			</p>
@@ -123,7 +123,7 @@ const capabilities = [
 				{capabilities.map((item, i) => (
 					<div class="py-8 md:py-2 md:pr-10 md:last:pr-0">
 						<div class:list={['md:pl-10', i === 0 && 'md:pl-0']}>
-							<span class="text-[10px] font-departure tracking-label text-cream-faint">{String(i + 1).padStart(2, '0')}</span>
+							<span class="text-xs font-departure tracking-label text-cream-faint">{String(i + 1).padStart(2, '0')}</span>
 							<h3 class="mt-4 text-lg tracking-tight text-cream">{item.title}</h3>
 							<p class="mt-3 text-sm leading-relaxed text-cream-muted">{item.desc}</p>
 						</div>
@@ -138,7 +138,7 @@ const capabilities = [
 		<div class="max-w-6xl px-6 py-20 mx-auto md:py-28">
 			<div class="flex flex-col justify-between gap-10 md:flex-row md:items-end">
 				<div>
-					<p class="text-[10px] uppercase font-departure tracking-label text-cream-faint">Contact</p>
+					<p class="text-xs uppercase font-departure tracking-label text-cream-faint">Contact</p>
 					<h2 class="max-w-2xl mt-6 text-3xl leading-tight tracking-tight md:text-5xl text-balance">
 						Have something in mind? <span class="text-cream-faint">Let's talk.</span>
 					</h2>
