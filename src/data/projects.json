@@ -24,8 +24,9 @@
 			"kind": "macOS app",
 			"summary": "A Spotlight replacement for macOS. Search everything.",
 			"tags": [
-				"macOS",
-				"Productivity"
+				"Swift",
+				"SwiftUI",
+				"AppKit"
 			],
 			"logo": "/logos/chum.png",
 			"body": [
