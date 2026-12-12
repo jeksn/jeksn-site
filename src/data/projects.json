@@ -108,7 +108,8 @@
 			"summary": "A photo import and management app for camera cards.",
 			"tags": [
 				"Tauri",
-				"macOS"
+				"Rust",
+				"JavaScript"
 			],
 			"logo": "/logos/pho.png",
 			"body": [
@@ -156,8 +157,9 @@
 			"kind": "Browser extension",
 			"summary": "A browser extension that strips the distractions out of YouTube.",
 			"tags": [
-				"YouTube",
-				"Focus"
+				"WXT",
+				"React",
+				"TypeScript"
 			],
 			"logo": "/logos/eklipse.png",
 			"body": [
@@ -172,7 +174,9 @@
 			"kind": "Micro site",
 			"summary": "A tiny site that shows the current week number.",
 			"tags": [
-				"Web"
+				"Nuxt",
+				"Vue",
+				"Tailwind CSS"
 			],
 			"body": [
 				"Just the week number, nothing else."
