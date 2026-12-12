@@ -1,9 +1,7 @@
-@import '../styles/fonts.css';
-@import '../styles/markdown.css';
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import 'tailwindcss';
+@import './fonts.css';
+@import './markdown.css';
+@config '../../tailwind.config.mjs';
 
 html,
 body {
@@ -50,12 +48,6 @@ dl {
 }
 
 @layer utilities {
-	.text-balance {
-		text-wrap: balance;
-	}
-	.text-pretty {
-		text-wrap: pretty;
-	}
 	.bg-grid {
 		background-image:
 			linear-gradient(to right, rgba(255, 255, 227, 0.045) 1px, transparent 1px),
