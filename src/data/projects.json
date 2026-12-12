@@ -76,8 +76,9 @@
 			"kind": "macOS app",
 			"summary": "A minimal, local-first comic reader for macOS.",
 			"tags": [
-				"macOS",
-				"Local-first"
+				"Tauri",
+				"React",
+				"Rust"
 			],
 			"logo": "/logos/splash.png",
 			"body": [
