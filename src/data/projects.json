@@ -93,9 +93,7 @@
 			"kind": "Developer tool",
 			"summary": "See which of your projects have dev servers running.",
 			"tags": [
-				"Go",
-				"macOS",
-				"TUI"
+				"Go"
 			],
 			"logo": "/logos/runningback.png",
 			"body": [
