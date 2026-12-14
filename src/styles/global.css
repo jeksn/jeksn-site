@@ -34,7 +34,11 @@ ul,
 ol,
 table,
 dl {
-	font-family: 'Supreme', var(--font-inter), sans-serif;
+	font-family: var(--font-supreme), var(--font-inter), sans-serif;
+}
+
+[x-cloak] {
+	display: none !important;
 }
 
 ::selection {

@@ -5,14 +5,14 @@ import ArrowUpRight from '../components/ArrowUpRight.astro';
 
 const links = [
 	{ name: 'Home', url: '/', desc: 'Back to the start.' },
-	{ name: 'Projects', url: '/projects', desc: 'Apps, side projects and experiments.' },
-	{ name: 'CV', url: '/cv', desc: 'Work experience and contact details.' },
-	{ name: 'Blog', url: '/blog', desc: 'Notes and posts.' }
+	{ name: 'Projects', url: '/projects/', desc: 'Apps, side projects and experiments.' },
+	{ name: 'CV', url: '/cv/', desc: 'Work experience and contact details.' },
+	{ name: 'Blog', url: '/blog/', desc: 'Notes and posts.' }
 ];
 ---
 
 <LayoutLight>
-	<Head slot="head" title="404" />
+	<Head slot="head" title="404" noindex />
 
 	<section class="relative overflow-hidden">
 		<div class="absolute inset-0 bg-grid mask-fade-radial opacity-70" aria-hidden="true"></div>

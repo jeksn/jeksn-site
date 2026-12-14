@@ -29,7 +29,7 @@ const allPosts = (await getCollection('blog')).sort((a, b) => (a.data.date < b.d
 		<ul class="divide-y divide-line">
 			{allPosts.map((post) => (
 				<li>
-					<a href={`/blog/${post.id}`} class="group grid grid-cols-1 gap-2 py-6 md:grid-cols-12 md:gap-8 md:py-7">
+					<a href={`/blog/${post.id}/`} class="group grid grid-cols-1 gap-2 py-6 md:grid-cols-12 md:gap-8 md:py-7">
 						<time datetime={post.data.date} class="text-xs font-departure text-cream-faint md:col-span-2 md:pt-1.5">{post.data.date}</time>
 						<div class="md:col-span-9">
 							<h2 class="text-xl tracking-tight text-cream-dim group-hover:text-cream transition-colors md:text-2xl">{post.data.title}</h2>
@@ -50,11 +50,11 @@ const allPosts = (await getCollection('blog')).sort((a, b) => (a.data.date < b.d
 		<div class="flex flex-col justify-between gap-4 py-12 mt-8 sm:flex-row sm:items-center border-t border-line">
 			<p class="text-sm text-cream-muted">More of the personal side of this site:</p>
 			<div class="flex flex-wrap gap-x-8 gap-y-3 text-sm font-departure">
-				<a href="/now" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+				<a href="/now/" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
 					<span>Now</span>
 					<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 				</a>
-				<a href="/reading-list" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+				<a href="/reading-list/" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
 					<span>Reading List</span>
 					<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 				</a>

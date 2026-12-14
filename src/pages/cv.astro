@@ -4,37 +4,9 @@ import LayoutLight from '../layouts/LayoutLight.astro';
 import SmallHero from '../components/SmallHero.astro';
 import ArrowUpRight from '../components/ArrowUpRight.astro';
 import EmailCopy from '../components/EmailCopy.astro';
+import { personSchema } from '../lib/schema';
 
 const title = 'CV';
-
-const personSchema = {
-	"@context": "https://schema.org",
-	"@type": "Person",
-	"name": "Johan Eriksson",
-	"url": "https://jek.sn",
-	"email": "johan@jek.sn",
-	"jobTitle": "Developer",
-	"description": "Independent developer in Stockholm building web services, desktop apps and developer tools.",
-	"address": {
-		"@type": "PostalAddress",
-		"addressLocality": "Stockholm",
-		"addressCountry": "Sweden"
-	},
-	"alumniOf": [
-		{
-			"@type": "CollegeOrUniversity",
-			"name": "Linköping Universitet"
-		},
-		{
-			"@type": "CollegeOrUniversity",
-			"name": "Örebro Universitet"
-		}
-	],
-	"sameAs": [
-		"https://www.linkedin.com/in/jeksn/",
-		"https://github.com/jeksn"
-	]
-};
 
 const experience = [
 	{
@@ -135,11 +107,11 @@ const facts = [
 					I like small, focused tools, clear interfaces and code that is easy to come back to.
 				</p>
 				<div class="flex flex-wrap gap-x-10 gap-y-3 mt-6 text-sm font-departure">
-					<a href="/projects" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+					<a href="/projects/" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
 						<span>Projects</span>
 						<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 					</a>
-					<a href="/contact" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
+					<a href="/contact/" class="group inline-flex items-center gap-1.5 text-cream-dim hover:text-cream transition-colors">
 						<span>Contact</span>
 						<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 					</a>

@@ -29,14 +29,15 @@ src/
   pages/projects/   dynamic project detail page ([slug].astro)
   components/       Header, Footer, ProjectRow, ProjectLogo, EmailCopy, ...
   layouts/          LayoutLight.astro
-  data/projects.json project catalogue (build-time only)
+  data/             projects.json, now.json, reading-list.json (build-time only)
   lib/projects.ts   project data + visibility filtering
+  lib/nav.ts        shared header/footer navigation and social links
+  lib/schema.ts     shared JSON-LD schema (Person, WebSite)
   content/blog/     markdown posts
   styles/           global.css, markdown.css
 scripts/cv/         printable CV source and regeneration notes
 public/
   cv/               application CV PDF
-  data/             now.json, reading-list.json, gear.json, ...
   logos/            project logos
   videos/hero.mp4   landing hero background clip
   og.png            social preview image
@@ -104,6 +105,9 @@ See [projects.md](projects.md) for the current catalogue and the Laroo status.
   `src/styles/global.css`.
 - Alpinist and Hat Stack were removed from the catalogue as unmaintained.
   `https://week.jeksn.me` is still used by the Weeek entry.
+- Fonts are self-hosted from `src/assets/fonts/` (Departure Mono, Inter,
+  Space Grotesk, JetBrains Mono and Supreme) and wired through Astro's Fonts
+  API. Do not add runtime font CDN links.
 - `public/og.png` is still from the old design and may show the old domain.
 - The hero video comes from the paused `jeksn-co` site
   (`uploads/*.mp4`), compressed to 1280px and looped forward/reverse for a

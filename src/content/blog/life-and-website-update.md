@@ -1,7 +1,7 @@
 ---
-title: " Life (and website) update"
+title: "Life (and website) update"
 date: "2026-12-12"
-description: "An update at the end of the year"
+description: "The end of eight years at WTMG, a much needed site redesign, and looking for what comes next."
 ---
 
 My employment for the last 8 years is coming to an end, and I'm looking for something new. I felt that that warranted giving this site a much needed facelift, and I thought I could document some of that here.

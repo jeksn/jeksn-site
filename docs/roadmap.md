@@ -32,7 +32,7 @@ Last updated: December 2026.
 - [ ] Add screenshots or short demos to project detail pages. Source material
       lives in the project repos under `~/Dev/projects/*` and `~/Sites/laroo`.
 - [ ] Give project pages their own social preview images.
-- [ ] Refresh `public/data/now.json` and its "Updated" date.
+- [ ] Refresh `src/data/now.json` and its "Updated" date.
 - [ ] Keep the reading list current.
 - [ ] Accessibility pass: focus states, contrast, reduced motion, keyboard
       navigation in the mobile menu.

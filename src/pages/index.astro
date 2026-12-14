@@ -5,6 +5,7 @@ import ArrowUpRight from '../components/ArrowUpRight.astro';
 import EmailCopy from '../components/EmailCopy.astro';
 import ProjectRow from '../components/ProjectRow.astro';
 import { apps, visibleProjectCount } from '../lib/projects';
+import { personSchema, websiteSchema } from '../lib/schema';
 
 const selectedProjects = apps.slice(0, 4);
 
@@ -25,7 +26,9 @@ const capabilities = [
 ---
 
 <LayoutLight>
-	<Head slot="head" title="Johan Eriksson" description="Independent developer in Stockholm. Web services, desktop apps and tools, available for new projects from February 2027." />
+	<Head slot="head" title="Johan Eriksson" description="Independent developer in Stockholm. Web services, desktop apps and tools, available for new projects from February 2027.">
+		<script type="application/ld+json" set:html={JSON.stringify([personSchema, websiteSchema])} />
+	</Head>
 
 	<!-- Hero -->
 	<section class="relative overflow-hidden border-b border-line">
@@ -90,7 +93,7 @@ const capabilities = [
 		<div class="max-w-6xl px-6 pt-16 mx-auto md:pt-24">
 			<div class="flex items-baseline justify-between gap-6 pb-5">
 				<h2 class="text-xs uppercase font-departure tracking-label text-cream-faint">Selected work</h2>
-				<a href="/projects" class="group inline-flex items-center gap-1.5 text-xs font-departure text-cream-muted hover:text-cream transition-colors">
+				<a href="/projects/" class="group inline-flex items-center gap-1.5 text-xs font-departure text-cream-muted hover:text-cream transition-colors">
 					<span>All projects</span>
 					<ArrowUpRight size={13} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 				</a>
@@ -103,7 +106,7 @@ const capabilities = [
 			</div>
 
 			<div class="flex justify-center pt-10">
-				<a href="/projects" class="group inline-flex items-center gap-2 pb-1 text-sm border-b font-departure text-cream-dim hover:text-cream border-line hover:border-cream/40 transition-colors">
+				<a href="/projects/" class="group inline-flex items-center gap-2 pb-1 text-sm border-b font-departure text-cream-dim hover:text-cream border-line hover:border-cream/40 transition-colors">
 					<span>See all {visibleProjectCount} projects</span>
 					<ArrowUpRight size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 				</a>
@@ -149,7 +152,7 @@ const capabilities = [
 				<div class="shrink-0">
 					<EmailCopy size="lg" />
 					<div class="mt-5">
-						<a href="/contact" class="group inline-flex items-center gap-1.5 text-sm font-departure text-cream-muted hover:text-cream transition-colors">
+						<a href="/contact/" class="group inline-flex items-center gap-1.5 text-sm font-departure text-cream-muted hover:text-cream transition-colors">
 							<span>More ways to get in touch</span>
 							<ArrowUpRight size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 						</a>

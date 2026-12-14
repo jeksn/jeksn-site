@@ -8,9 +8,10 @@ import sitemap from '@astrojs/sitemap';
 // https://astro.build/config
 export default defineConfig({
   integrations: [alpinejs(), sitemap()],
+  trailingSlash: 'always',
   redirects: {
-	'/small-projects': '/projects',
-	'/apps': '/projects',
+	'/small-projects': '/projects/',
+	'/apps': '/projects/',
 	// '/blog': '/',
   },
  site: "https://jek.sn",
@@ -51,6 +52,18 @@ export default defineConfig({
       options: {
         variants: [{
           src: ['./src/assets/fonts/space-grotesk-400.woff2'],
+          weight: '400',
+          style: 'normal'
+        }]
+      }
+    },
+    {
+      provider: fontProviders.local(),
+      name: "Supreme",
+      cssVariable: "--font-supreme",
+      options: {
+        variants: [{
+          src: ['./src/assets/fonts/supreme-400.woff2'],
           weight: '400',
           style: 'normal'
         }]

@@ -1,18 +1,7 @@
 ---
+import { workLinks, personalLinks } from '../lib/nav';
 
-const path = Astro.url.pathname;
-
-const workLinks = [
-	{ name: 'Projects', url: '/projects' },
-	{ name: 'CV', url: '/cv' },
-	{ name: 'Contact', url: '/contact' }
-];
-
-const personalLinks = [
-	{ name: 'Blog', url: '/blog' },
-	{ name: 'Now', url: '/now' },
-	{ name: 'Reading List', url: '/reading-list' }
-];
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : `${Astro.url.pathname}/`;
 
 const isActive = (url: string) => path === url || (url !== '/' && path.startsWith(url));
 ---
@@ -87,6 +76,3 @@ const isActive = (url: string) => path === url || (url !== '/' && path.startsWit
 		</div>
 	</div>
 </header>
-<style>
-	[x-cloak] { display: none !important; }
-</style>

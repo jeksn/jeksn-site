@@ -29,7 +29,7 @@ const linkLabel = isSourceLink ? 'View source' : 'Visit site';
 		<header class="relative overflow-hidden border-b border-line">
 			<div class="absolute inset-0 bg-grid mask-fade-radial opacity-50" aria-hidden="true"></div>
 			<div class="relative max-w-6xl px-6 pt-10 pb-12 mx-auto md:pt-14 md:pb-16">
-				<a href="/projects" class="group inline-flex items-center gap-2 text-xs uppercase font-departure tracking-label text-cream-faint hover:text-cream transition-colors">
+				<a href="/projects/" class="group inline-flex items-center gap-2 text-xs uppercase font-departure tracking-label text-cream-faint hover:text-cream transition-colors">
 					<svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" class="transition-transform duration-200 group-hover:-translate-x-0.5"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg>
 					<span>All projects</span>
 				</a>
@@ -95,7 +95,7 @@ const linkLabel = isSourceLink ? 'View source' : 'Visit site';
 		</section>
 
 		<nav class="max-w-6xl px-6 mx-auto border-t border-line" aria-label="Project navigation">
-			<a href={`/projects/${next.slug}`} class="group flex items-center justify-between gap-6 py-10 md:py-12">
+			<a href={`/projects/${next.slug}/`} class="group flex items-center justify-between gap-6 py-10 md:py-12">
 				<div class="flex items-center gap-4 md:gap-5">
 					<ProjectLogo name={next.name} logo={next.logo} size={40} />
 					<div>

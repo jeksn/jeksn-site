@@ -3,7 +3,7 @@ import Head from '../components/Head.astro';
 import LayoutLight from '../layouts/LayoutLight.astro';
 import SmallHero from '../components/SmallHero.astro';
 import ArrowUpRight from '../components/ArrowUpRight.astro';
-import NowData from '../../public/data/now.json';
+import NowData from '../data/now.json';
 
 const title = 'Now';
 const subtitle = "What I'm currently focusing on.";
@@ -38,7 +38,7 @@ const subtitle = "What I'm currently focusing on.";
 					This is a <a href="https://nownownow.com/about" class="text-cream underline decoration-cream/30 underline-offset-4 hover:decoration-cream transition-colors" target="_blank" rel="noopener noreferrer">now page</a>.
 					It shows what I am focused on at this point in time, rather than everything I have ever done.
 				</p>
-				<a href="/reading-list" class="group inline-flex items-center gap-1.5 mt-6 text-sm font-departure text-cream-dim hover:text-cream transition-colors">
+				<a href="/reading-list/" class="group inline-flex items-center gap-1.5 mt-6 text-sm font-departure text-cream-dim hover:text-cream transition-colors">
 					<span>What I'm reading</span>
 					<ArrowUpRight size={14} class="transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
 				</a>
