@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="sv">
+<head>
+<meta charset="utf-8">
+<title>CV - Johan Eriksson</title>
+<style>
+	@font-face {
+		font-family: 'Space Grotesk';
+		src: url('../../src/assets/fonts/space-grotesk-400.woff2') format('woff2');
+		font-weight: 400;
+		font-style: normal;
+	}
+	@font-face {
+		font-family: 'Inter';
+		src: url('../../src/assets/fonts/inter-400.woff2') format('woff2');
+		font-weight: 400;
+		font-style: normal;
+	}
+	@font-face {
+		font-family: 'Supreme';
+		src: url('../../src/assets/fonts/supreme-400.woff2') format('woff2');
+		font-weight: 400;
+		font-style: normal;
+	}
+	@font-face {
+		font-family: 'Departure Mono';
+		src: url('../../src/assets/fonts/DepartureMono-Regular.woff2') format('woff2');
+		font-weight: 400;
+		font-style: normal;
+	}
+
+	:root {
+		--ink: #1b1b18;
+		--muted: #55544a;
+		--faint: #7e7d70;
+		--line: rgba(27, 27, 24, 0.18);
+		--paper: #f8f7ef;
+	}
+
+	* { box-sizing: border-box; }
+
+	@page { size: A4; margin: 0; }
+
+	html, body {
+		margin: 0;
+		padding: 0;
+		background: var(--paper);
+		color: var(--ink);
+		-webkit-print-color-adjust: exact;
+		print-color-adjust: exact;
+	}
+
+	body {
+		font-family: 'Supreme', 'Inter', sans-serif;
+		font-size: 9.1pt;
+		line-height: 1.43;
+	}
+
+	.page {
+		width: 210mm;
+		height: 297mm;
+		padding: 14mm 16mm 12mm;
+		background: var(--paper);
+		page-break-after: always;
+		position: relative;
+		overflow: hidden;
+	}
+	.page:last-child { page-break-after: auto; }
+
+	h1, h2, h3, p, ul { margin: 0; }
+
+	h1 {
+		font-family: 'Space Grotesk', sans-serif;
+		font-weight: 400;
+		font-size: 30pt;
+		line-height: 1;
+		letter-spacing: -0.02em;
+	}
+
+	h3 {
+		font-family: 'Space Grotesk', sans-serif;
+		font-weight: 400;
+		font-size: 10.4pt;
+		line-height: 1.25;
+		letter-spacing: -0.01em;
+	}
+
+	.mono {
+		font-family: 'Departure Mono', monospace;
+		font-size: 7.4pt;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--faint);
+	}
+
+	.meta {
+		font-family: 'Departure Mono', monospace;
+		font-size: 7.4pt;
+		letter-spacing: 0.06em;
+		color: var(--faint);
+		white-space: nowrap;
+	}
+
+	a { color: inherit; text-decoration: none; }
+
+	/* Header */
+	.eyebrow {
+		margin-bottom: 5mm;
+	}
+
+	.header {
+		padding-bottom: 4.5mm;
+		border-bottom: 0.7pt solid var(--line);
+	}
+
+	.facts {
+		display: grid;
+		grid-template-columns: 1.15fr 1.35fr 1.15fr 0.95fr;
+		gap: 6mm;
+		margin-top: 6mm;
+	}
+
+	.fact .mono { display: block; margin-bottom: 1.6mm; }
+	.fact span.value { font-size: 8.6pt; color: var(--ink); }
+
+	/* Sections */
+	.section {
+		display: grid;
+		grid-template-columns: 29mm 1fr;
+		gap: 8mm;
+		padding-top: 4.6mm;
+		margin-top: 4.6mm;
+		border-top: 0.7pt solid var(--line);
+		break-inside: avoid;
+	}
+	.section.first { border-top: 0; margin-top: 0; padding-top: 5.5mm; }
+
+	.section-label {
+		font-family: 'Departure Mono', monospace;
+		font-size: 7.4pt;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		color: var(--faint);
+		padding-top: 0.8mm;
+	}
+
+	.section-body p { color: var(--muted); }
+	.section-body p + p { margin-top: 2.2mm; }
+
+	/* Experience */
+	.job-head, .project-head, .edu-head {
+		display: flex;
+		justify-content: space-between;
+		align-items: baseline;
+		gap: 6mm;
+	}
+	.job-head { margin-bottom: 1.6mm; }
+	.job-intro { color: var(--muted); margin-bottom: 2.4mm; }
+
+	ul {
+		list-style: none;
+		padding: 0;
+	}
+	li {
+		position: relative;
+		padding-left: 4.2mm;
+		margin-bottom: 1.2mm;
+		color: var(--muted);
+	}
+	li::before {
+		content: '';
+		position: absolute;
+		left: 0;
+		top: 2.1mm;
+		width: 1.1mm;
+		height: 1.1mm;
+		border-radius: 50%;
+		background: rgba(27, 27, 24, 0.35);
+	}
+
+	/* Selected projects */
+	.subhead {
+		margin-top: 5.2mm;
+		padding-top: 3.4mm;
+		border-top: 0.7pt solid var(--line);
+	}
+	.project { margin-top: 3.4mm; break-inside: avoid; }
+	.project:first-of-type { margin-top: 2.8mm; }
+	.project h3 { font-size: 10pt; }
+	.project .project-meta { margin: 0.9mm 0 1.4mm; color: var(--faint); }
+	.project p { color: var(--muted); }
+
+	.earlier {
+		margin-top: 3.4mm;
+		color: var(--muted);
+		font-size: 8.5pt;
+	}
+
+	/* Skills */
+	.skill-group + .skill-group { margin-top: 3.2mm; }
+	.skill-group h3 { font-size: 9.6pt; margin-bottom: 1mm; }
+	.skill-group p { color: var(--muted); }
+
+	/* Education */
+	.edu + .edu { margin-top: 3.6mm; }
+	.edu .org { margin-top: 0.8mm; font-size: 8.6pt; color: var(--muted); }
+	.edu p.desc { margin-top: 1.2mm; color: var(--muted); }
+
+	/* Links */
+	.links {
+		display: flex;
+		gap: 8mm;
+		font-family: 'Departure Mono', monospace;
+		font-size: 8.2pt;
+		color: var(--ink);
+	}
+	.links a { border-bottom: 0.6pt solid var(--line); padding-bottom: 0.6mm; }
+
+	/* Page 2 running head */
+	.running-head {
+		display: flex;
+		justify-content: space-between;
+		padding-bottom: 3mm;
+		border-bottom: 0.7pt solid var(--line);
+	}
+	.running-head .mono { font-size: 7.2pt; }
+
+	/* Small screens: keep the preview usable */
+	@media screen and (max-width: 900px) {
+		.page { width: 100%; height: auto; min-height: 100vh; padding: 8vw; }
+	}
+</style>
+</head>
+<body>
+
+<div class="page">
+	<header class="header">
+		<p class="mono eyebrow">CV · 2026</p>
+		<h1>Johan Eriksson</h1>
+		<div class="facts">
+			<div class="fact"><span class="mono">Bas</span><span class="value">Stockholm / Hybrid</span></div>
+			<div class="fact"><span class="mono">Roll</span><span class="value">Fullstack-utvecklare</span></div>
+			<div class="fact"><span class="mono">E-post</span><span class="value"><a href="mailto:jeksn@pm.me">jeksn@pm.me</a></span></div>
+			<div class="fact"><span class="mono">Telefon</span><span class="value"><a href="tel:+46734473644">0734473644</a></span></div>
+		</div>
+	</header>
+
+	<section class="section first">
+		<div class="section-label">Profil</div>
+		<div class="section-body">
+			<p>Fullstack-utvecklare med över 8 års erfarenhet av att driva digitala produkter hela vägen – från idé och teknisk lösningsdesign till färdig lösning i drift. Jag kombinerar utveckling med en designbakgrund och nära kundförståelse, och är van att ta ansvar för hela kedjan.</p>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="section-label">Erfarenhet</div>
+		<div class="section-body">
+			<div class="job">
+				<div class="job-head">
+					<h3>Utvecklare, WTMG</h3>
+					<span class="meta">2018–nu</span>
+				</div>
+				<p class="job-intro">Äger hela livscykeln (design, utveckling, drift) för webbapplikationer åt kunder och interna tjänster.</p>
+				<ul>
+					<li>Driver självständigt kunduppdrag: kravanalys, teknisk lösningsdesign, utveckling, projektledning och support.</li>
+					<li>Bygger skräddarsydda lösningar i Laravel och WordPress för kunder inom flera olika branscher.</li>
+					<li>Migrerar och moderniserar äldre system till nyare versioner och arkitekturer.</li>
+					<li>Utvecklar interna verktyg för projektplanering, tidsrapportering och kundhantering, vilket effektiviserat arbetsprocesserna.</li>
+					<li>Driver ett agentiskt arbetssätt med AI-verktyg (Claude Code, OpenCode, Devin, Mistral Vibe) i både kodning och kundarbete.</li>
+					<li>Mentor för juniora utvecklare under LIA-perioder.</li>
+				</ul>
+
+				<div class="subhead">
+					<p class="mono">Utvalda uppdrag</p>
+				</div>
+
+				<div class="project">
+					<h3>Loggen – system för projekthantering</h3>
+					<p class="meta project-meta">2026–nu · Fullstack</p>
+					<p>Komplett system för projekthantering av digitala tjänster: kundhantering, tidsrapportering, planering, chatt, offert och avtal. AI-agenter transkriberar och sammanfattar möten och assisterar användare; integrationer mot Trello, Google, GitHub och Recall.ai. Laravel, TypeScript, Livewire.</p>
+				</div>
+
+				<div class="project">
+					<h3>Expo Avenue – donationsplattform</h3>
+					<p class="meta project-meta">2025–nu · Fullstack</p>
+					<p>Löpande vidareutveckling av en omfattande donationsplattform med admin-yta, separat API för fältarbetare samt integrationer mot SPAR, Salesforce och Brevo och kundspecifika CRM-kopplingar. NestJS, TypeScript, Prisma; drift på Google Cloud med Terraform och GitHub Actions.</p>
+				</div>
+
+				<div class="project">
+					<h3>Sandbäckens – WordPress-multisite för VVS-koncern</h3>
+					<p class="meta project-meta">2024–nu · Fullstack, design och projektledning</p>
+					<p>Växande multisite (ca 25 sajter och växande) där förvärvade företags hemsidor portas in med bibehållen SEO-synlighet och trafik. Äger design, utveckling, projektledning och kundhantering. WordPress Multisite, ACF, Tailwind CSS.</p>
+				</div>
+
+				<div class="project">
+					<h3>Författarcentrum &amp; Författarförmedling</h3>
+					<p class="meta project-meta">2022–nu · Fullstack och design</p>
+					<p>Design och frontend för två WordPress-sajter samt en kopplad plattform i Laravel och Laravel Nova för hantering av bokningar, författare och statistik.</p>
+				</div>
+
+				<p class="earlier">Tidigare uppdrag bl.a. Ung Cancer, Skattebetalarna och Tele2IoT (frontend och design i WordPress).</p>
+			</div>
+		</div>
+	</section>
+</div>
+
+<div class="page">
+	<div class="running-head">
+		<span class="mono">Johan Eriksson</span>
+		<span class="mono">CV · 2 / 2</span>
+	</div>
+
+	<section class="section first">
+		<div class="section-label">Kompetenser</div>
+		<div class="section-body">
+			<div class="skill-group">
+				<h3>Störst produktionserfarenhet</h3>
+				<p>PHP · Laravel · TypeScript/JavaScript · React · WordPress · Tailwind CSS · MySQL · Vue · Astro</p>
+			</div>
+			<div class="skill-group">
+				<h3>God erfarenhet</h3>
+				<p>Nest.js · Statamic · Postgres · SQLite · Docker · Google Cloud Platform · CI/CD (GitHub Actions) · Scrum/Agile (Linear, Trello) · Git</p>
+			</div>
+			<div class="skill-group">
+				<h3>Bredd och spets</h3>
+				<p>API-utveckling · Arkitektur · Prestandaoptimering · Testning · Go · Rust · Terraform · Tauri (native-appar) · WXT (webbläsartillägg)</p>
+			</div>
+			<div class="skill-group">
+				<h3>Design</h3>
+				<p>UX/UI-design · Wireframing · Figma · Penpot · Sketch</p>
+			</div>
+			<div class="skill-group">
+				<h3>Agentisk AI-utveckling</h3>
+				<p>Claude Code · OpenCode · Devin · Mistral Vibe</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="section-label">Utbildning</div>
+		<div class="section-body">
+			<div class="edu">
+				<div class="edu-head">
+					<h3>Kandidatexamen (BA), Digital mediedesign</h3>
+					<span class="meta">2013</span>
+				</div>
+				<p class="org">Örebro universitet</p>
+				<p class="desc">Designutbildning med praktisk inriktning mot webb, fotografi, film och grafisk design. Teoretisk del inom medie- och kommunikationsvetenskap.</p>
+			</div>
+
+			<div class="edu">
+				<div class="edu-head">
+					<h3>Cybersäkerhet – grunder och medvetenhet, 3 hp</h3>
+					<span class="meta">2025</span>
+				</div>
+				<p class="org">Linköpings universitet</p>
+				<p class="desc">Distanskurs.</p>
+			</div>
+
+			<div class="edu">
+				<div class="edu-head">
+					<h3>3D-grafik och visuella effekter</h3>
+					<span class="meta">2014</span>
+				</div>
+				<p class="org">Örebro universitet</p>
+				<p class="desc">Motion graphics i Cinema 4D och After Effects.</p>
+			</div>
+		</div>
+	</section>
+
+	<section class="section">
+		<div class="section-label">Länkar</div>
+		<div class="section-body">
+			<div class="links">
+				<a href="https://jek.sn">jek.sn</a>
+				<a href="https://github.com/jeksn">GitHub</a>
+				<a href="https://www.linkedin.com/in/jeksn/">LinkedIn</a>
+			</div>
+		</div>
+	</section>
+</div>
+
+</body>
+</html>
