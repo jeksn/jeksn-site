@@ -51,3 +51,5 @@ Last updated: December 2026.
       copy-only, with no mailto links.
 - [x] Removed the now and reading list counts and the footer disclaimer.
 - [x] Removed Alpinist and Hat Stack from the catalogue.
+- [x] Rebuilt the application CV PDF to match the site layout and linked it
+      from the CV page.

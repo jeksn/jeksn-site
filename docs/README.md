@@ -33,7 +33,9 @@ src/
   lib/projects.ts   project data + visibility filtering
   content/blog/     markdown posts
   styles/           global.css, markdown.css
+scripts/cv/         printable CV source and regeneration notes
 public/
+  cv/               application CV PDF
   data/             now.json, reading-list.json, gear.json, ...
   logos/            project logos
   videos/hero.mp4   landing hero background clip
