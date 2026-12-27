@@ -10,7 +10,7 @@ Apps & tools:
 | Project | Kind | Link |
 | --- | --- | --- |
 | Chum | macOS app | GitHub |
-| Feedwire | macOS app | GitHub |
+| Feedwire | macOS app | [feedwire.jek.sn](https://feedwire.jek.sn/) |
 | Billy | macOS app | GitHub |
 | Splash | macOS app | none |
 | Runningback | Developer tool | GitHub |
@@ -22,7 +22,7 @@ Small projects:
 | --- | --- | --- |
 | Gridstone | Game | none |
 | Blockera | Browser extension | GitHub |
-| Eklipse | Browser extension | GitHub |
+| Eklipse | Browser extension | [eklipse.jek.sn](https://eklipse.jek.sn/) |
 | Weeek | Micro site | week.jeksn.me |
 
 Laroo is in the data with `"hidden": true` and is not built or listed.

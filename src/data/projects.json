@@ -52,7 +52,7 @@
 				"Articles can be filtered by rule, and everything imports and exports as OPML. Built with Tauri, React, and Rust.",
 				"It also ships a Ratatui-based terminal client that shares the same SQLite database, so the GUI and TUI stay in sync while either one is running."
 			],
-			"url": "https://github.com/jeksn/feedwire"
+			"url": "https://feedwire.jek.sn/"
 		},
 		{
 			"name": "Billy",
@@ -166,7 +166,7 @@
 				"Hide the home feed, limit recommendations, disable autoplay, remove Shorts, and more.",
 				"Strips away distractions and puts you back in control of your YouTube experience."
 			],
-			"url": "https://github.com/jeksn/eklipse"
+			"url": "https://eklipse.jek.sn/"
 		},
 		{
 			"name": "Weeek",
