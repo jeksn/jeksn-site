@@ -5,13 +5,12 @@
 	},
 	"currentlyReading": [
 		{
-			"title": "Against The Day",
-			"author": "Thomas Pynchon"
+			"title": "The Pillars of the Earth",
+			"author": "Ken Follett"
 		},
 		{
-			"title": "A Christmas Carol",
-			"author": "Charles Dickens"
-
+			"title": "Anteckningar från ett källarhål",
+			"author": "Fjodor Dostojevskij"
 		}
 	],
 	"years": {
@@ -127,6 +126,15 @@
 			{
 				"title": "Inherent Vice",
 				"author": "Thomas Pynchon"
+			},
+			{
+				"title": "Against The Day",
+				"author": "Thomas Pynchon"
+			},
+			{
+				"title": "A Christmas Carol",
+				"author": "Charles Dickens"
+
 			}
 		],
 		"2025": [
